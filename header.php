@@ -6,7 +6,7 @@
  *
  * @package Les_Renardiere
  */
-
+#commit 26/11/2026
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
