@@ -17,8 +17,8 @@
 .wp-block-button.is-style-primary .wp-block-button__link {
   background-color: var(--navy-primary) !important;
   color: var(--white) !important;
-  border: 2px solid var(--navy-primary) !important;
-  border-radius: 6px;
+  border: 1px solid var(--navy-primary) !important;
+  border-radius: 0px;
   padding: 0.65rem 1.25rem;
   font-weight: 600;
   text-decoration: none !important;
@@ -29,7 +29,7 @@
   background-color: var(--white) !important;
   color: var(--navy-primary) !important;
   border: 2px solid var(--navy-primary) !important;
-  border-radius: 6px;
+  border-radius: 0px;
   padding: 0.65rem 1.25rem;
   font-weight: 600;
   text-decoration: none !important;

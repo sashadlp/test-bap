@@ -5,7 +5,9 @@ footer.wp-block-group,
   background-color: var(--navy-primary) !important;
   color: var(--white) !important;
   padding: 3rem 1.5rem 2rem !important;
-  margin-top: 4rem;
+  border-top: 4px solid var(--orange); 
+	margin-top: 3rem; 
+  
   width: 100%;
   max-width: none !important;
 
@@ -139,4 +141,5 @@ footer.wp-block-group,
     margin: 0 auto;
     max-width: 650px;
   }
+
 }
