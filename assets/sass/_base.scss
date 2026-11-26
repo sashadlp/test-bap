@@ -1,14 +1,10 @@
 @use 'variables' as *;
+
+// Polices de la charte graphique.
+// Inter 400 / 600 / 700 / 800 (droit) est déclarée dans theme.json ; on ajoute ici Ledger et l'italique d'Inter.
 @font-face {
 	font-family: 'Ledger';
-	src: url('../fonts/Ledger-Regular.ttf') format('truetype');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Inter';
-	src: url('../fonts/Inter-Regular.ttf') format('truetype');
+	src: url('../fonts/Ledger/Ledger-Regular.ttf') format('truetype');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
@@ -16,11 +12,12 @@
 
 @font-face {
 	font-family: 'Inter';
-	src: url('../fonts/Inter-MediumItalic.ttf') format('truetype');
+	src: url('../fonts/inter-latin-500-italic.woff2') format('woff2');
 	font-weight: 500;
 	font-style: italic;
 	font-display: swap;
 }
+
 body,
 .editor-styles-wrapper,
 .wp-site-blocks {
@@ -37,20 +34,15 @@ h1, h2, h3, h4, h5, h6,
   text-shadow: none !important;
   font-weight: 700;
 }
-h1, h3
-.wp-block-post-title {
-	font-family: 'Ledger', serif !important;
+// Charte : titres h1 et h3 en Ledger, h2 (et titres d'articles) en Inter médium italique.
+h1,
+h3 {
+	font-family: 'Ledger', Georgia, serif !important;
 	font-weight: 400;
-  font-size: 96 !important;
 }
-h3
-.wp-block-post-title {
-	font-family: 'Ledger', serif !important;
-	font-weight: 400;
-  font-size: 96;
-}
+
 h2,
-.wp-block-post-title{
+.wp-block-post-title {
 	font-family: 'Inter', sans-serif !important;
 	font-weight: 500;
 	font-style: italic;

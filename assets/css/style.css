@@ -12,21 +12,14 @@
 
 @font-face {
   font-family: "Ledger";
-  src: url("../fonts/Ledger-Regular.ttf") format("truetype");
+  src: url("../fonts/Ledger/Ledger-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url("../fonts/Inter-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter-MediumItalic.ttf") format("truetype");
+  src: url("../fonts/inter-latin-500-italic.woff2") format("woff2");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -48,16 +41,10 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 700;
 }
 
-h1, h3 .wp-block-post-title {
-  font-family: "Ledger", serif !important;
+h1,
+h3 {
+  font-family: "Ledger", Georgia, serif !important;
   font-weight: 400;
-  font-size: 96 !important;
-}
-
-h3 .wp-block-post-title {
-  font-family: "Ledger", serif !important;
-  font-weight: 400;
-  font-size: 96;
 }
 
 h2,
