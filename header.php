@@ -24,3 +24,4 @@
 	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Aller au contenu', 'les-renardiere' ); ?></a>
 
 	<?php block_template_part( 'header' ); ?>
+
