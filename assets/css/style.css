@@ -81,7 +81,7 @@ a:hover {
   min-height: 40px;
   padding: 0.45rem 1rem;
   border: 2px solid var(--navy-primary);
-  border-radius: 6px;
+  border-radius: 0px;
   background: var(--white);
   color: var(--navy-primary);
   font: inherit;
@@ -1207,6 +1207,7 @@ footer.wp-block-group .footer-bottom,
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
+  border-radius: 0px;
   margin-top: 1rem;
 }
 @media (max-width: 800px) {
@@ -1968,6 +1969,7 @@ footer.wp-block-group .footer-bottom,
 }
 .page-travaux-eleves .travaux-une__corps .bouton {
   margin-top: 0.5rem;
+  border-radius: 0px;
 }
 .page-travaux-eleves .travaux-une__badge {
   padding: 0.2rem 0.65rem;
@@ -2761,9 +2763,9 @@ footer.wp-block-group .footer-bottom,
 .page-si,
 .si-hero,
 .si-accent--arabe {
-  --si-accent: #D9B66C;
+  --si-accent: #FFAD4C;
   --si-accent-texte: #8A6420;
-  --si-accent-clair: #E8CB8A;
+  --si-accent-clair: #FFAD4C;
   --si-accent-sur: #001F4A;
 }
 
@@ -2820,6 +2822,7 @@ footer.wp-block-group .footer-bottom,
 .si-hero .bouton {
   min-height: 46px;
   padding: 0.6rem 1.2rem;
+  border-radius: 0;
   font-size: 0.9rem;
 }
 .si-hero .bouton:focus-visible {
@@ -3135,6 +3138,7 @@ footer.wp-block-group .footer-bottom,
 }
 .page-si .si-carte__corps .bouton {
   margin-top: auto;
+  border-radius: 0;
 }
 .page-si .si-cta {
   display: flex;
@@ -3207,6 +3211,7 @@ footer.wp-block-group .footer-bottom,
 .page-si .si-cta--fonce .bouton {
   position: relative;
   z-index: 1;
+  border-radius: 0;
   margin-top: 0.5rem;
 }
 .page-si .si-cta--fonce .bouton:focus-visible {
@@ -3259,7 +3264,7 @@ footer.wp-block-group .footer-bottom,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
-  background: #D9B66C;
+  background: #FFAD4C;
 }
 .si-banniere--double .si-banniere__dessin {
   object-position: 100% 50%;
@@ -3583,7 +3588,7 @@ footer.wp-block-group .footer-bottom,
   min-height: 48px;
   padding: 0.6rem 1.25rem;
   border: 2px solid var(--white);
-  border-radius: 6px;
+  border-radius: 0px;
   color: var(--white);
   font-weight: 700;
 }
@@ -3708,6 +3713,7 @@ footer.wp-block-group .footer-bottom,
 .page-vie .vie-encadre .bouton {
   width: 100%;
   min-height: 48px;
+  border-radius: 0;
   font-size: 1rem;
 }
 .page-vie .vie-encadre__titre {

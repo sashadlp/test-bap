@@ -5,8 +5,8 @@
 // - page d'entrée « Section internationale » (page-section-internationale.php) : .si-banniere--double + .page-si-hub.
 // Cartes d'actualités : _matieres.scss.
 
-$si-or: #D9B66C;
-$si-or-fonce: #8A6420;
+$orange: #FFAD4C;
+$cafe-fonce: #8A6420;
 $si-or-clair: #E8CB8A;
 $si-rouge: #B22234;
 $si-rouge-clair: #F3A6AE;
@@ -21,9 +21,9 @@ $si-cta-bord: #E0A27F;
 .page-si,
 .si-hero,
 .si-accent--arabe {
-  --si-accent: #{$si-or};
-  --si-accent-texte: #{$si-or-fonce};
-  --si-accent-clair: #{$si-or-clair};
+  --si-accent: #{$orange};
+  --si-accent-texte: #{$cafe-fonce};
+  --si-accent-clair: #{$orange};
   --si-accent-sur: #{$navy-primary};
 }
 
@@ -54,6 +54,7 @@ $si-cta-bord: #E0A27F;
 .si-bouton--contour {
   border-color: rgba(255, 255, 255, 0.7);
   background: transparent;
+
 
   &,
   &:visited,
@@ -95,6 +96,7 @@ $si-cta-bord: #E0A27F;
   .bouton {
     min-height: 46px;
     padding: 0.6rem 1.2rem;
+    border-radius: 0;
     font-size: 0.9rem;
 
     &:focus-visible {
@@ -469,6 +471,7 @@ $si-cta-bord: #E0A27F;
 
     .bouton {
       margin-top: auto;
+      border-radius: 0;
     }
   }
 
@@ -554,6 +557,7 @@ $si-cta-bord: #E0A27F;
     .bouton {
       position: relative;
       z-index: 1;
+      border-radius: 0;
       margin-top: 0.5rem;
 
       &:focus-visible {
@@ -624,7 +628,7 @@ $si-cta-bord: #E0A27F;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
-  background: $si-or;
+  background: $orange;
 
   // Bandeaux en demi-largeur : on cadre sur la rosace et le mot, à droite du dessin.
   .si-banniere__dessin {
