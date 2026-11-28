@@ -4,7 +4,7 @@
   --navy-primary: #001F4A;
   --navy-hover: #0A3775;
   --text-dark: #010916;
-  --text-muted: #5C6672;
+  --text-muted: #393939;
   --border-card: #D6D1C4;
   --white: #FFFFFF;
   --orange: #FFAD4C;
@@ -807,7 +807,7 @@ footer.wp-block-group .footer-bottom,
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding-top: 1.5rem;
   margin: 0 auto;
-  max-width: 650px;
+  max-width: 1200px;
 }
 
 .page-infos .entry-title {
@@ -2764,15 +2764,15 @@ footer.wp-block-group .footer-bottom,
 .si-hero,
 .si-accent--arabe {
   --si-accent: #FFAD4C;
-  --si-accent-texte: #8A6420;
+  --si-accent-texte: #291D12;
   --si-accent-clair: #FFAD4C;
   --si-accent-sur: #001F4A;
 }
 
 .si-accent--americaine {
-  --si-accent: #B22234;
-  --si-accent-texte: #B22234;
-  --si-accent-clair: #F3A6AE;
+  --si-accent: #FFAD4C;
+  --si-accent-texte: #291D12;
+  --si-accent-clair: #FFAD4C;
   --si-accent-sur: #FFFFFF;
 }
 
@@ -2789,7 +2789,7 @@ footer.wp-block-group .footer-bottom,
 }
 
 .si-bouton--contour {
-  border-color: rgba(255, 255, 255, 0.7);
+  border-color: border-card;
   background: transparent;
 }
 .si-bouton--contour, .si-bouton--contour:visited, .si-bouton--contour:focus {
@@ -3148,7 +3148,7 @@ footer.wp-block-group .footer-bottom,
   gap: 1rem;
   margin-bottom: 1rem;
   padding: 1.25rem 1.5rem;
-  border: 1px solid #E0A27F;
+  border: 1px solid #D6D1C4;
   border-radius: 10px;
   background: #FBE6D8;
 }

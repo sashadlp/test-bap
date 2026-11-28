@@ -6,12 +6,11 @@
 // Cartes d'actualités : _matieres.scss.
 
 $orange: #FFAD4C;
-$cafe-fonce: #8A6420;
-$si-or-clair: #E8CB8A;
-$si-rouge: #B22234;
-$si-rouge-clair: #F3A6AE;
+$cafe-fonce: #291D12;
 $si-cta: #FBE6D8;
 $si-cta-bord: #E0A27F;
+$border-card: #D6D1C4;
+
 
 // ---------------------------------------------------------------
 // Couleur d'accent de chaque section : doré (arabe, par défaut), rouge (américaine).
@@ -28,9 +27,9 @@ $si-cta-bord: #E0A27F;
 }
 
 .si-accent--americaine {
-  --si-accent: #{$si-rouge};
-  --si-accent-texte: #{$si-rouge};
-  --si-accent-clair: #{$si-rouge-clair};
+  --si-accent: #{$orange};
+  --si-accent-texte: #{$cafe-fonce};
+  --si-accent-clair: #{$orange};
   --si-accent-sur: #{$white};
 }
 
@@ -52,7 +51,7 @@ $si-cta-bord: #E0A27F;
 }
 
 .si-bouton--contour {
-  border-color: rgba(255, 255, 255, 0.7);
+  border-color: #{border-card};
   background: transparent;
 
 
@@ -484,7 +483,7 @@ $si-cta-bord: #E0A27F;
     gap: 1rem;
     margin-bottom: 1rem;
     padding: 1.25rem 1.5rem;
-    border: 1px solid $si-cta-bord;
+    border: 1px solid $border-card;
     border-radius: 10px;
     background: $si-cta;
 

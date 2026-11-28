@@ -19,7 +19,7 @@
 
 ?>
 <!-- wp:group {"tagName":"footer","className":"site-footer","layout":{"type":"constrained"}} -->
-<footer class="wp-block-group site-footer">
+ <footer class="wp-block-group site-footer">
 
 	<!-- wp:navigation {"className":"footer-nav","overlayMenu":"never","showSubmenuIcon":false,"layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} /-->
 
