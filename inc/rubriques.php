@@ -27,9 +27,10 @@
  * @return array<string, array>
  */
 function les_renardiere_rubriques() {
+	// Rubrique du menu sans page : nom affiché sans lien dans le fil d'Ariane.
 	$vie_scolaire = array(
 		'nom' => 'Vie scolaire',
-		'url' => les_renardiere_page_url( 'le-college' ),
+		'url' => '',
 	);
 
 	return array(

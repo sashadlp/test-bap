@@ -95,6 +95,11 @@ header.wp-block-group {
       box-shadow: inset 0 -2px 0 var(--navy-primary);
     }
 
+    // Rubrique avec sous-menu : libellé sans lien (inc/template-functions.php), pas de main au survol.
+    a.wp-block-navigation-item__content:not([href]) {
+      cursor: default;
+    }
+
     .wp-block-navigation__submenu-icon {
       color: var(--navy-primary);
     }

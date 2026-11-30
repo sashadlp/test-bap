@@ -73,14 +73,14 @@ add_action( 'wp_head', 'les_renardiere_pingback_header' );
  * Les liens du menu sont souvent des adresses personnalisées, donc WordPress ne sait pas
  * lequel correspond à la page affichée. On compare le chemin du lien à celui de la page :
  * le lien reçoit aria-current="page" et son <li> la classe « is-current »
- * (la rubrique parente est repérée en CSS avec :has(), voir _header.scss).
+ * (la rubrique parente, qui n'est pas une page, est repérée en CSS avec :has(), voir _header.scss).
  *
  * @param string $block_content HTML du bloc.
  * @param array  $block         Bloc (nom et attributs).
  * @return string
  */
 function les_renardiere_nav_lien_actuel( $block_content, $block ) {
-	if ( ! in_array( $block['blockName'], array( 'core/navigation-link', 'core/navigation-submenu' ), true ) || empty( $block['attrs']['url'] ) ) {
+	if ( 'core/navigation-link' !== $block['blockName'] || empty( $block['attrs']['url'] ) ) {
 		return $block_content;
 	}
 
@@ -102,6 +102,33 @@ function les_renardiere_nav_lien_actuel( $block_content, $block ) {
 	return $html->get_updated_html();
 }
 add_filter( 'render_block', 'les_renardiere_nav_lien_actuel', 10, 2 );
+
+/**
+ * Menus : une entrée qui a des sous-menus (Vie scolaire, Vie au collège…) n'est pas une page.
+ *
+ * Son libellé n'a plus de lien, quelle que soit l'adresse saisie dans l'éditeur (page, « # »…) :
+ * au survol, il ouvre seulement le sous-menu. Le bouton flèche reste là pour le clavier.
+ *
+ * @param string $block_content HTML du bloc.
+ * @param array  $block         Bloc (nom et attributs).
+ * @return string
+ */
+function les_renardiere_nav_rubrique_sans_lien( $block_content, $block ) {
+	if ( 'core/navigation-submenu' !== $block['blockName'] ) {
+		return $block_content;
+	}
+
+	$html = new WP_HTML_Tag_Processor( $block_content );
+
+	// Le premier lien après le <li> est le libellé de la rubrique (ses sous-liens viennent après).
+	if ( $html->next_tag( 'li' ) && $html->next_tag() && 'A' === $html->get_tag() && $html->has_class( 'wp-block-navigation-item__content' ) ) {
+		$html->remove_attribute( 'href' );
+		$html->remove_attribute( 'aria-current' );
+	}
+
+	return $html->get_updated_html();
+}
+add_filter( 'render_block', 'les_renardiere_nav_rubrique_sans_lien', 10, 2 );
 
 /**
  * Rubrique principale d'un article : sa catégorie la plus précise (une sous-catégorie si
