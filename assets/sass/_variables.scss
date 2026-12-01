@@ -1,7 +1,6 @@
 // Variables SASS
 $bg-cream: #F7F3EC;
 $navy-primary: #001F4A;
-$navy-hover: #001F4A;
 $text-dark: #010916;
 $text-muted: #393939;
 $border-card: #001F4A;
@@ -14,7 +13,6 @@ $font-main: 'Inter', 'Segoe UI', system-ui, sans-serif;
 :root {
   --bg-cream: #{$bg-cream};
   --navy-primary: #{$navy-primary};
-  --navy-hover: #{$navy-hover};
   --text-dark: #{$text-dark};
   --text-muted: #{$text-muted};
   --border-card: #{$border-card};

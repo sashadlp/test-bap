@@ -411,7 +411,7 @@ $border-card: #D6D1C4;
     }
 
     &:focus-within {
-      outline: 2px solid var(--navy-hover);
+      outline: 2px solid var(--navy-primary);
       outline-offset: 2px;
     }
 
@@ -528,7 +528,7 @@ $border-card: #D6D1C4;
     border: 0;
     border-bottom: 5px solid var(--si-accent);
     border-radius: 14px;
-    background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
+    background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-primary) 100%);
 
     // Motif discret en fond.
     &::after {

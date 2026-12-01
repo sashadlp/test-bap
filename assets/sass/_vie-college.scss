@@ -35,7 +35,7 @@
     margin-bottom: 1.5rem;
     padding: 3.5rem 3.5rem 3.25rem;
     border-radius: 16px;
-    background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
+    background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-primary) 100%);
 
     &::after {
       content: '';
@@ -338,7 +338,7 @@
     }
 
     &:focus-within {
-      outline: 2px solid var(--navy-hover);
+      outline: 2px solid var(--navy-primary);
       outline-offset: 2px;
     }
 

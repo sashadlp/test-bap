@@ -63,7 +63,7 @@ a {
   }
 
   &:hover {
-    color: var(--navy-hover) !important;
+    color: var(--navy-primary) !important;
     text-decoration: underline;
     text-shadow: none !important;
   }
@@ -103,7 +103,7 @@ a {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--navy-hover);
+    outline: 2px solid var(--navy-primary);
     outline-offset: 2px;
   }
 }
@@ -119,8 +119,8 @@ a {
   }
 
   &:hover {
-    background: var(--navy-hover);
-    border-color: var(--navy-hover);
+    background: var(--navy-primary);
+    border-color: var(--navy-primary);
     color: var(--bg-cream) !important;
   }
 }
