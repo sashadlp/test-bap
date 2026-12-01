@@ -57,7 +57,7 @@
 
   .vie-hero__surtitre {
     margin: 0 0 0.5rem;
-    color: var(--white);
+    color: var(--bg-cream);
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -67,7 +67,7 @@
 
   .vie-hero__titre {
     margin: 0 0 1rem;
-    color: var(--white) !important;
+    color: var(--bg-cream) !important;
     font-size: clamp(2rem, 4.5vw, 3.2rem);
     line-height: 1.1;
   }
@@ -75,7 +75,7 @@
   .vie-hero__intro {
     max-width: 48rem;
     margin: 0 0 1.75rem;
-    color: var(--white);
+    color: var(--bg-cream);
     font-size: 1.15rem;
     line-height: 1.6;
   }
@@ -85,24 +85,24 @@
     align-items: center;
     min-height: 48px;
     padding: 0.6rem 1.25rem;
-    border: 2px solid var(--white);
+    border: 2px solid var(--bg-cream);
     border-radius: 0px;
-    color: var(--white);
+    color: var(--bg-cream);
     font-weight: 700;
 
     &:visited,
     &:focus {
-      color: var(--white);
+      color: var(--bg-cream);
     }
 
     &:hover {
-      background: var(--white);
+      background: var(--bg-cream);
       color: var(--navy-primary) !important;
       text-decoration: none;
     }
 
     &:focus-visible {
-      outline: 2px solid var(--white);
+      outline: 2px solid var(--bg-cream);
       outline-offset: 3px;
     }
   }
@@ -125,7 +125,7 @@
     border: 1px solid var(--border-card);
     border-left: 5px solid var(--navy-primary);
     border-radius: 8px;
-    background: var(--white);
+    background: var(--bg-cream);
 
     strong {
       color: var(--navy-primary);
@@ -209,7 +209,7 @@
 
     path {
       fill: none;
-      stroke: var(--white);
+      stroke: var(--bg-cream);
       stroke-width: 2.4;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -229,7 +229,7 @@
     padding: 1.5rem;
     border: 1px solid var(--border-card);
     border-radius: 12px;
-    background: var(--white);
+    background: var(--bg-cream);
 
     p {
       margin: 0 0 1.25rem;
@@ -327,7 +327,7 @@
     overflow: hidden;
     border: 1px solid var(--border-card);
     border-radius: 10px;
-    background: var(--white);
+    background: var(--bg-cream);
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 
     &:hover,
@@ -445,7 +445,7 @@
     padding: 0.75rem 1rem;
     border: 1px solid var(--border-card);
     border-radius: 8px;
-    background: var(--white);
+    background: var(--bg-cream);
   }
 
   @media (min-width: 901px) {
@@ -513,7 +513,7 @@
     padding: 1.5rem;
     border: 1px solid var(--border-card);
     border-radius: 12px;
-    background: var(--white);
+    background: var(--bg-cream);
   }
 
   @media (min-width: 601px) {
@@ -571,7 +571,7 @@
       padding: 1rem;
       border: 1px solid var(--border-card);
       border-radius: 10px;
-      background: var(--white);
+      background: var(--bg-cream);
     }
   }
 
@@ -607,7 +607,7 @@
     overflow: hidden;
     border: 1px solid var(--border-card);
     border-radius: 12px;
-    background: var(--white);
+    background: var(--bg-cream);
   }
 
   .vie-repere {
@@ -715,7 +715,7 @@
       padding: 0.5rem 1rem 0.5rem 0.6rem;
       border: 1px solid var(--border-card);
       border-radius: 999px;
-      background: var(--white);
+      background: var(--bg-cream);
     }
   }
 

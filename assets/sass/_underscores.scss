@@ -12,11 +12,14 @@
   height: auto;
 }
 
-// Conteneurs (largeurs reprises des anciens templates)
 .page-container {
-  max-width: 1140px;
-  margin: 2.5rem auto 0;
-  padding: 0 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 2.5rem 0 0;
+  padding: 0 80px;
+
+
 }
 
 .page-title,
@@ -54,7 +57,7 @@
 
   .hero-college__intro {
     max-width: 560px;
-    color: var(--white);
+    color: var(--bg-cream);
     margin: 0 0 1.5rem;
   }
 
@@ -65,15 +68,15 @@
 
     // Sur le fond bleu : bouton principal blanc, bouton secondaire en contour blanc.
     .btn-rentree {
-      background-color: var(--white) !important;
-      border-color: var(--white) !important;
+      background-color: var(--bg-cream) !important;
+      border-color: var(--navy-primary) !important;
       color: var(--navy-primary) !important;
     }
 
     .btn-contact-hero {
       background-color: transparent !important;
-      border-color: var(--white) !important;
-      color: var(--white) !important;
+      border-color: var(--navy-primary) !important;
+      color: var(--navy-primary) !important;
     }
 
     .btn-rentree:hover,
@@ -135,7 +138,7 @@
     &.current {
       background: var(--navy-primary);
       border-color: var(--navy-primary);
-      color: var(--white);
+      color: var(--bg-cream);
     }
   }
 }

@@ -44,12 +44,12 @@
     &:visited,
     a,
     a:visited {
-      color: var(--white);
+      color: var(--bg-cream);
     }
 
     &:hover,
     a:hover {
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
       text-decoration: none;
     }
 
@@ -232,7 +232,7 @@
       padding: 1.1rem 1.25rem;
       border: 1px solid var(--border-card);
       border-radius: 12px;
-      background: var(--white);
+      background: var(--bg-cream);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
       &:hover {

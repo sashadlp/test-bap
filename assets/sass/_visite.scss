@@ -52,7 +52,7 @@ $visite-tons: (
     overflow: hidden;
     border: 1px solid var(--border-card);
     border-radius: 12px;
-    background: var(--white);
+    background: var(--bg-cream);
     list-style: none;
 
     li {
@@ -137,7 +137,7 @@ $visite-tons: (
       cursor: pointer;
 
       &:hover {
-        background: var(--white);
+        background: var(--bg-cream);
         border-color: var(--border-card);
       }
 
@@ -148,13 +148,13 @@ $visite-tons: (
 
       &[aria-selected='true'] {
         border-color: var(--navy-primary);
-        background: var(--white);
+        background: var(--bg-cream);
         color: var(--navy-primary);
         font-weight: 600;
 
         .visite-etapes__num {
           background: var(--navy-primary);
-          color: var(--white);
+          color: var(--bg-cream);
         }
       }
     }
@@ -180,7 +180,7 @@ $visite-tons: (
     overflow: hidden;
     border: 1px solid var(--border-card);
     border-radius: 14px;
-    background: var(--white);
+    background: var(--bg-cream);
 
     &:focus {
       outline: none;
@@ -347,7 +347,7 @@ $visite-tons: (
     padding: 1rem 1.15rem;
     border: 1px solid var(--border-card);
     border-radius: 10px;
-    background: var(--white);
+    background: var(--bg-cream);
 
     h3 {
       margin: 0 0 0.25rem;
@@ -406,18 +406,18 @@ $visite-tons: (
     padding: clamp(1.5rem, 3vw, 2rem);
     border-radius: 14px;
     background: var(--navy-primary);
-    color: var(--white);
+    color: var(--bg-cream);
 
     h2 {
       margin-bottom: 0.6rem;
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
     }
 
     address,
     p,
     li,
     span {
-      color: var(--white);
+      color: var(--bg-cream);
     }
 
     address {
@@ -432,7 +432,7 @@ $visite-tons: (
 
     a:not(.bouton),
     a:not(.bouton):visited {
-      color: var(--white);
+      color: var(--bg-cream);
       font-weight: 600;
     }
   }
@@ -472,7 +472,7 @@ $visite-tons: (
 
   .visite-acces__ligne--rer {
     background: #E2231A;
-    color: var(--white) !important;
+    color: var(--bg-cream) !important;
   }
 
   .visite-acces__boutons {
@@ -481,8 +481,8 @@ $visite-tons: (
     gap: 0.6rem;
 
     .bouton--plein {
-      border-color: var(--white);
-      background: var(--white);
+      border-color: var(--bg-cream);
+      background: var(--bg-cream);
 
       &,
       &:visited,
@@ -503,12 +503,12 @@ $visite-tons: (
       &,
       &:visited,
       &:focus {
-        color: var(--white);
+        color: var(--bg-cream);
       }
 
       &:hover {
         background: rgba(255, 255, 255, 0.12);
-        color: var(--white) !important;
+        color: var(--bg-cream) !important;
       }
     }
   }
@@ -558,7 +558,7 @@ $visite-tons: (
         width: auto;
         white-space: nowrap;
         border-color: var(--border-card);
-        background: var(--white);
+        background: var(--bg-cream);
       }
     }
   }

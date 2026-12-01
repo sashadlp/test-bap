@@ -3,7 +3,7 @@
 footer.wp-block-group,
 .site-footer {
   background-color: var(--navy-primary) !important;
-  color: var(--white) !important;
+  color: var(--bg-cream) !important;
   padding: 3rem 1.5rem 2rem !important;
   border-top: 4px solid var(--orange); 
 	margin-top: 3rem; 
@@ -33,7 +33,7 @@ footer.wp-block-group,
 
   .footer-col {
     h3 {
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
       font-size: 1rem;
       margin-bottom: 0.75rem;
     }
@@ -46,7 +46,7 @@ footer.wp-block-group,
 
     li,
     a {
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
       font-size: 0.85rem;
       line-height: 1.7;
     }
@@ -73,7 +73,7 @@ footer.wp-block-group,
       align-items: flex-start;
 
       > .wp-block-navigation-item__content {
-        color: var(--white) !important;
+        color: var(--bg-cream) !important;
         font-size: 1rem;
         font-weight: 700;
         margin-bottom: 0.5rem;
@@ -95,13 +95,13 @@ footer.wp-block-group,
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
       transition: none;
     }
 
     .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
       padding: 0 !important;
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
       font-size: 0.85rem;
       line-height: 1.9;
       opacity: 0.85;
@@ -109,7 +109,7 @@ footer.wp-block-group,
       &:hover,
       &:focus {
         opacity: 1;
-        color: var(--white) !important;
+        color: var(--bg-cream) !important;
       }
     }
 
@@ -129,7 +129,7 @@ footer.wp-block-group,
     font-size: 0.8rem;
 
     a {
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
     }
   }
 

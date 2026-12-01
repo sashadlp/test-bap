@@ -1,11 +1,10 @@
 // Variables SASS
 $bg-cream: #F7F3EC;
 $navy-primary: #001F4A;
-$navy-hover: #0A3775;
+$navy-hover: #001F4A;
 $text-dark: #010916;
 $text-muted: #393939;
-$border-card: #D6D1C4;
-$white: #FFFFFF;
+$border-card: #001F4A;
 $orange : #FFAD4C;
 $bleu-alice:#E7F0FB;
 $cafe-fonce:#291D12;
@@ -19,6 +18,8 @@ $font-main: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --text-dark: #{$text-dark};
   --text-muted: #{$text-muted};
   --border-card: #{$border-card};
-  --white: #{$white};
   --orange: #{$orange};
+  --bleu-alice: #{$bleu-alice};
+  --cafe-fonce: #{$cafe-fonce};
+  --font-main: #{$font-main};
 }

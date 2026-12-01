@@ -51,7 +51,7 @@
     padding: 0.3rem 0.85rem;
     border: 1px solid var(--border-card);
     border-radius: 999px;
-    background: var(--white);
+    background: var(--bg-cream);
     color: var(--text-dark);
     font-size: 0.85rem;
     font-weight: 500;
@@ -77,11 +77,11 @@
     &[aria-selected='true'] {
       border-color: var(--navy-primary);
       background: var(--navy-primary);
-      color: var(--white) !important;
+      color: var(--bg-cream) !important;
 
       .matiere-filtre__nombre {
         background: rgba(255, 255, 255, 0.2);
-        color: var(--white);
+        color: var(--bg-cream);
       }
     }
   }
@@ -151,7 +151,7 @@
     overflow: hidden;
     border: 1px solid var(--border-card);
     border-radius: 10px;
-    background: var(--white);
+    background: var(--bg-cream);
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 
     &:hover,

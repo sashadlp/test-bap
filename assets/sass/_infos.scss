@@ -37,7 +37,7 @@ $infos-contact-bord: #E0A27F;
       padding: 0.55rem 0.75rem;
       border: 1px solid var(--border-card);
       border-radius: 6px;
-      background: var(--white);
+      background: var(--bg-cream);
       color: var(--text-dark);
       font-size: 0.85rem;
 
@@ -89,7 +89,7 @@ $infos-contact-bord: #E0A27F;
     padding: 0.6rem 0.9rem;
     border: 1px solid var(--border-card);
     border-radius: 6px;
-    background: var(--white);
+    background: var(--bg-cream);
     font-size: 0.9rem;
 
     strong {
@@ -113,7 +113,7 @@ $infos-contact-bord: #E0A27F;
     padding: 0.05rem 0.45rem;
     border-radius: 999px;
     background: var(--navy-primary);
-    color: var(--white);
+    color: var(--bg-cream);
     font-size: 0.7rem;
     font-weight: 600;
     line-height: 1.5;
@@ -140,7 +140,7 @@ $infos-contact-bord: #E0A27F;
     padding: 0.35rem 1rem;
     border: 1px solid var(--navy-primary);
     border-radius: 999px;
-    background: var(--white);
+    background: var(--bg-cream);
     color: var(--navy-primary);
     font: inherit;
     font-size: 0.85rem;
@@ -153,7 +153,7 @@ $infos-contact-bord: #E0A27F;
 
     &[aria-selected='true'] {
       background: var(--navy-primary);
-      color: var(--white);
+      color: var(--bg-cream);
     }
 
     &:focus-visible {

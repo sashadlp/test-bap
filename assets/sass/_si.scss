@@ -30,13 +30,13 @@ $border-card: #D6D1C4;
   --si-accent: #{$orange};
   --si-accent-texte: #{$cafe-fonce};
   --si-accent-clair: #{$orange};
-  --si-accent-sur: #{$white};
+  --si-accent-sur: #{$bg-cream};
 }
 
 // Boutons sur fond bleu : plein blanc, ou contour blanc.
 .si-bouton--clair {
-  border-color: var(--white);
-  background: var(--white);
+  border-color: var(--bg-cream);
+  background: var(--bg-cream);
 
   &,
   &:visited,
@@ -58,13 +58,13 @@ $border-card: #D6D1C4;
   &,
   &:visited,
   &:focus {
-    color: var(--white);
+    color: var(--bg-cream);
   }
 
   &:hover {
-    border-color: var(--white);
+    border-color: var(--bg-cream);
     background: rgba(255, 255, 255, 0.12);
-    color: var(--white) !important;
+    color: var(--bg-cream) !important;
   }
 }
 
@@ -89,7 +89,7 @@ $border-card: #D6D1C4;
   }
 
   .fil-ariane a:hover {
-    color: var(--white) !important;
+    color: var(--bg-cream) !important;
   }
 
   .bouton {
@@ -99,7 +99,7 @@ $border-card: #D6D1C4;
     font-size: 0.9rem;
 
     &:focus-visible {
-      outline-color: var(--white);
+      outline-color: var(--bg-cream);
     }
   }
 }
@@ -128,9 +128,14 @@ $border-card: #D6D1C4;
 
 // Même largeur que .page-container, pour aligner le texte avec le contenu.
 .si-hero__contenu {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem clamp(5rem, 9vw, 6.5rem);
+  max-width: none;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 80px clamp(5rem, 9vw, 6.5rem);
+
+  @media (max-width: 768px) {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 }
 
 .si-hero__surtitre {
@@ -145,7 +150,7 @@ $border-card: #D6D1C4;
 .si-hero__titre {
   max-width: 18ch;
   margin: 0 0 1rem;
-  color: var(--white) !important;
+  color: var(--bg-cream) !important;
   font-size: clamp(2.1rem, 5vw, 3.4rem);
   line-height: 1.08;
   letter-spacing: -0.01em;
@@ -230,7 +235,7 @@ $border-card: #D6D1C4;
       border: 1px solid var(--border-card);
       border-top: 4px solid var(--si-accent);
       border-radius: 10px;
-      background: var(--white);
+      background: var(--bg-cream);
       box-shadow: 0 12px 28px rgba(4, 35, 78, 0.1);
     }
 
@@ -307,7 +312,7 @@ $border-card: #D6D1C4;
     padding: 1.6rem 1.6rem 1.7rem;
     border: 1px solid var(--border-card);
     border-radius: 14px;
-    background: var(--white);
+    background: var(--bg-cream);
     transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 
     &:hover {
@@ -395,7 +400,7 @@ $border-card: #D6D1C4;
     overflow: hidden;
     border: 1px solid var(--border-card);
     border-radius: 14px;
-    background: var(--white);
+    background: var(--bg-cream);
     transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 
     &:hover,
@@ -548,7 +553,7 @@ $border-card: #D6D1C4;
 
     .si-cta__titre {
       margin-bottom: 0 !important;
-      color: var(--white);
+      color: var(--bg-cream);
       font-size: clamp(1.3rem, 2.5vw, 1.6rem) !important;
       line-height: 1.25;
     }
@@ -560,7 +565,7 @@ $border-card: #D6D1C4;
       margin-top: 0.5rem;
 
       &:focus-visible {
-        outline-color: var(--white);
+        outline-color: var(--bg-cream);
       }
     }
   }

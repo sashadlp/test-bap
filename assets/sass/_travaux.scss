@@ -28,7 +28,7 @@
     margin-bottom: 3rem;
     border: 1px solid var(--border-card);
     border-radius: 14px;
-    background: var(--white);
+    background: var(--bg-cream);
     transition: box-shadow 0.15s ease, border-color 0.15s ease;
 
     &.has-image {
@@ -113,7 +113,7 @@
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
     background: var(--navy-primary);
-    color: var(--white) !important;
+    color: var(--bg-cream) !important;
     font-size: 0.72rem !important;
     font-weight: 700;
     letter-spacing: 0.06em;

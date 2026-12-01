@@ -11,7 +11,7 @@
     padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1.25rem, 4.5vw, 3rem);
     border-radius: 14px;
     background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
-    color: var(--white);
+    color: var(--bg-cream);
 
     // Grand guillemet décoratif.
     &::after {
@@ -29,7 +29,7 @@
 
   .mot-bandeau__surtitre {
     margin: 0 0 0.4rem;
-    color: var(--white);
+    color: var(--bg-cream);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -39,7 +39,7 @@
 
   .mot-bandeau__titre {
     margin: 0 0 1.25rem;
-    color: var(--white) !important;
+    color: var(--bg-cream) !important;
     font-size: clamp(1.8rem, 4.5vw, 2.6rem);
     line-height: 1.15;
   }
@@ -54,7 +54,7 @@
 
     p {
       margin: 0;
-      color: var(--white);
+      color: var(--bg-cream);
       font-family: Georgia, 'Times New Roman', serif;
       font-size: clamp(1.1rem, 2.3vw, 1.4rem);
       font-style: italic;
@@ -75,7 +75,7 @@
     padding: clamp(1.5rem, 4vw, 2.75rem);
     border: 1px solid var(--border-card);
     border-radius: 14px;
-    background: var(--white);
+    background: var(--bg-cream);
 
     p {
       max-width: 66ch;
@@ -131,7 +131,7 @@
     align-items: center;
     justify-content: center;
     background: var(--navy-primary);
-    color: var(--white);
+    color: var(--bg-cream);
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -149,7 +149,7 @@
     padding: 1.1rem 1.2rem;
     border: 1px solid var(--border-card);
     border-radius: 10px;
-    background: var(--white);
+    background: var(--bg-cream);
 
     ul {
       margin: 0;
@@ -227,7 +227,7 @@
       padding: 1.1rem 1.2rem;
       border: 1px solid var(--border-card);
       border-radius: 10px;
-      background: var(--white);
+      background: var(--bg-cream);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
       &:hover,
