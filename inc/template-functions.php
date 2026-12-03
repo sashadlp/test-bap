@@ -161,6 +161,10 @@ function les_renardiere_contenu_article( $content ) {
 
 	$content = preg_replace( '#<p>(?:\s|&nbsp;|&\#160;|\x{00A0}|<br\s*/?>)*</p>#iu', '', $content );
 
+	// Espaces laissés en début de paragraphe par un copier-coller : retirés, pour que la première lettre
+	// (agrandie, voir _article.scss) soit bien une lettre.
+	$content = preg_replace( '#<p>(?:\s|&nbsp;|&\#160;|\x{00A0})+#iu', '<p>', $content );
+
 	if ( ! preg_match_all( '#<p>(.*?)</p>#is', $content, $paragraphes, PREG_OFFSET_CAPTURE ) ) {
 		return $content;
 	}
