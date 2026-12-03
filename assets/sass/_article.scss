@@ -1,131 +1,153 @@
 @use 'variables' as *;
 
-// Article seul (single.php) : actualités, travaux des élèves, projets.
+// Article seul (single.php), d'après la maquette Figma « Page article » (largeur 1440 px).
+// Marges : celles de la maquette. Tailles de texte : comme les autres pages du site.
 // Cartes « Aussi en … » : _matieres.scss.
 
+$cadre-marge: clamp(1rem, 3.47vw, 3.125rem); // 50 px : du bord de l'écran au cadre orange.
+$cadre-largeur: 1340px; // Largeur du cadre orange.
+$cadre-padding: clamp(1.25rem, 8vw, 7.1875rem); // 115 px : du cadre au texte.
+$cadre-vertical: clamp(1.75rem, 3.3vw, 3rem); // Espace entre les bandeaux et le texte.
+$texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquette.
+
 .article-page {
-  max-width: 1000px;
-  margin: 2.5rem auto 0;
-  padding: 0 1.5rem;
+  margin: 0;
+  padding-bottom: 3rem;
 
-  // Colonne de lecture : en-tête et texte.
-  .article-entete,
-  .article-contenu,
-  .article-pied {
-    max-width: 720px;
-    margin-right: auto;
-    margin-left: auto;
+  // Image à la une : pleine largeur sous le menu.
+  .article-couverture {
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: cover;
+    }
   }
 
-  // En-tête séparé du texte par un filet.
+  // Titre (Ledger) et chapeau, centrés.
   .article-entete {
-    margin-bottom: 2.5rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--border-card);
-
-    .fil-ariane ol {
-      margin-bottom: 1.5rem;
-    }
-  }
-
-  // Rubrique : pastille bleue au-dessus du titre.
-  .article-rubrique {
-    display: inline-block;
-    margin-bottom: 0.9rem;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    background: var(--navy-primary);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-
-    &,
-    &:visited,
-    a,
-    a:visited {
-      color: var(--bg-cream);
-    }
-
-    &:hover,
-    a:hover {
-      color: var(--bg-cream) !important;
-      text-decoration: none;
-    }
-
-    &:hover {
-      background: var(--navy-primary);
-    }
+    padding: clamp(1.5rem, 3.8vw, 3.4rem) $cadre-marge clamp(1.5rem, 4vw, 3.7rem);
+    text-align: center;
   }
 
   .article-titre {
-    margin: 0 0 1rem;
-    font-size: clamp(2rem, 4.8vw, 3rem);
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.15;
   }
 
-  // Date · temps de lecture
+  .article-chapeau {
+    margin: 0.5rem 0 0;
+    color: var(--navy-primary);
+    font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+    font-style: italic;
+    font-weight: 500;
+  }
+
   .article-meta {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0;
+    margin: 0.75rem 0 0;
     color: var(--text-muted);
     font-size: 0.88rem;
+  }
 
-    span {
-      color: inherit;
-    }
+  // Le cadre orange et la date : 1340 px de large, centrés.
+  .article-cadre,
+  .article-pied {
+    margin-inline: max(#{$cadre-marge}, calc((100% - #{$cadre-largeur}) / 2));
+  }
 
-    span + span::before {
-      content: '·';
-      margin: 0 0.6rem;
+  .article-cadre {
+    border: 4px solid var(--orange);
+  }
+
+  // Bandeaux bleu marine en haut et en bas du cadre (120 px de haut sur la maquette),
+  // phrase facultative en orange italique, centrée.
+  .article-bandeau {
+    margin: 0;
+    padding: clamp(1.4rem, 2.8vw, 2.6rem) 1.5rem;
+    background: var(--navy-primary);
+    color: var(--orange);
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+
+    // Date de publication (bandeau du bas sans phrase) : plus discrète.
+    &--date {
+      color: var(--bg-cream);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      font-style: normal;
+      letter-spacing: 0.03em;
+
+      time {
+        color: var(--orange);
+      }
     }
   }
 
-  // Texte de l'article
+  // Colonne de texte centrée dans le cadre (au moins 115 px de chaque côté, comme la maquette).
   .article-contenu {
-    margin-bottom: 2.5rem;
-    font-size: 1.08rem;
+    padding: $cadre-vertical max(#{$cadre-padding}, calc((100% - #{$texte-largeur}) / 2));
+    font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+
+    // Anciens articles collés depuis Word / l'ancien site : on ignore leurs polices,
+    // tailles et couleurs imposées pour que tous les articles se ressemblent.
+    [style] {
+      color: inherit !important;
+      font-family: inherit !important;
+      font-size: inherit !important;
+    }
+
+    // Pas de marge en trop sous le bandeau, même si le texte est dans un <div> (anciens articles).
+    > :first-child,
+    > :first-child > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
 
     p,
     li {
+      color: var(--text-dark);
       font-size: inherit;
-      line-height: 1.85;
+      line-height: 1.8;
     }
 
     p {
-      margin: 0 0 1.35rem;
+      margin: 0 0 1.1em;
     }
 
-    // Premier paragraphe en chapeau (aussi quand le texte collé est dans un <div>).
-    > p:first-child,
-    > div:first-child > p:first-child {
+    // Lettrine : première lettre en grand, en Ledger bleu marine, sur trois lignes.
+    > p:first-child::first-letter,
+    > div:first-child > p:first-child::first-letter {
+      float: left;
+      margin: 0.12em 0.12em 0 0;
       color: var(--navy-primary);
-      font-size: 1.22rem;
-      font-weight: 500;
-      line-height: 1.7;
+      font-family: 'Ledger', Georgia, serif;
+      font-size: 3.6em;
+      line-height: 0.8;
     }
 
-    h2 {
-      margin: 2.5rem 0 0.9rem;
-      font-size: 1.6rem;
-      line-height: 1.25;
-    }
-
-    h3 {
-      margin: 2rem 0 0.75rem;
-      font-size: 1.3rem;
+    h2,
+    h3,
+    h4,
+    h5 {
+      margin: 1.6em 0 0.6em;
+      color: var(--navy-primary);
+      font-size: 1.25em;
+      line-height: 1.3;
     }
 
     ul,
     ol {
-      margin: 0 0 1.35rem;
-      padding-left: 1.4rem;
-    }
-
-    li + li {
-      margin-top: 0.35rem;
+      margin: 0 0 1.1em;
+      padding-left: 1.4em;
     }
 
     a {
@@ -133,31 +155,52 @@
       text-underline-offset: 3px;
     }
 
+    // Images : jamais plus larges que le texte, centrées.
     img {
+      max-width: 100%;
       height: auto;
-      border-radius: 12px;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 31, 74, 0.15);
     }
 
-    figure {
-      margin: 2rem 0;
-    }
-
-    figcaption {
-      margin-top: 0.5rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
+    p:has(> img),
+    figure,
+    .aligncenter {
+      margin: 1.5em auto;
       text-align: center;
     }
 
-    blockquote {
-      margin: 2rem 0;
-      padding: 0.25rem 0 0.25rem 1.25rem;
-      border-left: 4px solid var(--navy-primary);
-      font-size: 1.15rem;
-      font-style: italic;
+    figcaption {
+      margin-top: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
 
-      p:last-child {
-        margin-bottom: 0;
+    // Vidéos.
+    iframe,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin: 1.5em 0;
+      border: 0;
+    }
+
+    // Citation : bandeau bleu marine, texte orange en italique (maquette).
+    blockquote {
+      margin: 2em 0;
+      padding: 1.5rem;
+      border: 0;
+      background: var(--navy-primary);
+
+      p {
+        margin: 0;
+        color: var(--orange);
+        font-size: 1.3em;
+        font-style: italic;
+        font-weight: 500;
+        text-align: center;
       }
     }
 
@@ -166,11 +209,9 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      margin: 2.25rem 0 0;
+      margin-top: 1.5em;
       color: var(--navy-primary);
-      font-size: 0.95rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
 
       &::before {
         content: '';
@@ -181,32 +222,23 @@
     }
   }
 
-  // Pied d'article : rubrique et lien à copier.
+  // « Article publié le … » : sous le cadre, aligné sur le texte.
   .article-pied {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 3rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--border-card);
-    border-bottom: 1px solid var(--border-card);
+    padding-top: 1.25rem;
   }
 
-  .article-pied__rubrique {
+  .article-date {
     margin: 0;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-
-    a {
-      margin-left: 0.25rem;
-      font-weight: 700;
-    }
+    color: var(--text-dark);
+    font-size: 1.05rem;
+    font-weight: 500;
   }
 
-  .article-copier[hidden] {
-    display: none;
+  // Après l'article : navigation, autres articles, retour (même largeur que les autres pages).
+  .article-suite {
+    max-width: 1140px;
+    margin: 3.5rem auto 0;
+    padding: 0 1.5rem;
   }
 
   // Article précédent / suivant : deux cartes.
@@ -232,12 +264,9 @@
       padding: 1.1rem 1.25rem;
       border: 1px solid var(--border-card);
       border-radius: 12px;
-      background: var(--bg-cream);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
       &:hover {
         border-color: var(--navy-primary);
-        box-shadow: 0 10px 24px rgba(4, 35, 78, 0.1);
         text-decoration: none;
       }
     }
@@ -246,14 +275,12 @@
       color: var(--text-muted);
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .nav-title {
       color: var(--navy-primary);
       font-weight: 700;
-      line-height: 1.35;
     }
   }
 
@@ -267,10 +294,6 @@
   }
 
   @media (max-width: 600px) {
-    .article-contenu {
-      font-size: 1.02rem;
-    }
-
     .post-navigation .nav-links {
       grid-template-columns: minmax(0, 1fr);
     }
