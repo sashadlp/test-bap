@@ -23,7 +23,7 @@ get_template_part(
 		'titre'   => 'Section internationale américaine',
 		'chapo'   => 'Un parcours bilingue et biculturel pour lire, écrire et débattre en anglais, de Shakespeare à Chimamanda Ngozi Adichie.',
 		'texte'   => 'La Section Internationale Américaine du Collège Les Renardières propose aux élèves un parcours d’excellence bilingue et biculturel, alliant l’enseignement approfondi de la langue et de la littérature anglo-américaines à l’histoire-géographie. Encadré par une équipe pédagogique dédiée, ce cursus permet de développer une maîtrise solide de l’anglais, à l’écrit comme à l’oral, à travers la lecture d’œuvres de Shakespeare à Chimamanda Ngozi Adichie, des débats et des projets comme le Yearbook ou un voyage sur l’île de Wight, tout en s’ouvrant à la richesse des cultures du monde anglophone, préparant ainsi les collégiens au Diplôme National du Brevet option internationale (DNBi).',
-		'dessin'  => 'si-americaine-banniere.svg',
+		'dessin'  => 'si-banniere2.png',
 		'couleur' => 'americaine',
 		'reperes' => array(
 			array( '6e → 3e', 'Un parcours sur les quatre années du collège' ),
@@ -65,7 +65,7 @@ get_template_part(
 			'titre'  => 'Section internationale arabe',
 			'resume' => 'Une maîtrise solide de l’arabe littéraire et une ouverture sur la richesse des cultures du monde arabe, avec des effectifs réduits.',
 			'page'   => 'section-international-arabe',
-			'dessin' => 'si-arabe-banniere.svg',
+			'dessin' => 'si-banniere3.png',
 		),
 	)
 );

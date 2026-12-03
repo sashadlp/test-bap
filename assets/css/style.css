@@ -2,7 +2,6 @@
 :root {
   --bg-cream: #F7F3EC;
   --navy-primary: #001F4A;
-  --navy-hover: #001F4A;
   --text-dark: #010916;
   --text-muted: #393939;
   --border-card: #001F4A;
@@ -70,7 +69,7 @@ a:visited {
   color: var(--navy-primary);
 }
 a:hover {
-  color: var(--navy-hover) !important;
+  color: var(--navy-primary) !important;
   text-decoration: underline;
   text-shadow: none !important;
 }
@@ -103,7 +102,7 @@ a:hover {
   text-decoration: none;
 }
 .bouton:focus-visible {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 
@@ -115,8 +114,8 @@ a:hover {
   color: var(--bg-cream);
 }
 .bouton--plein:hover {
-  background: var(--navy-hover);
-  border-color: var(--navy-hover);
+  background: var(--navy-primary);
+  border-color: var(--navy-primary);
   color: var(--bg-cream) !important;
 }
 
@@ -944,7 +943,7 @@ footer.wp-block-group .footer-bottom,
   color: var(--bg-cream);
 }
 .page-infos .infos-onglet:focus-visible {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 .page-infos .infos-panneau {
@@ -954,7 +953,7 @@ footer.wp-block-group .footer-bottom,
   background: #ECE8DF;
 }
 .page-infos .infos-panneau:focus-visible {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 .page-infos .infos-panneau h3 {
@@ -1029,7 +1028,7 @@ footer.wp-block-group .footer-bottom,
 .contact-banniere {
   height: clamp(160px, 26vw, 320px);
   background-color: var(--navy-primary);
-  background-image: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
+  background-image: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-primary) 100%);
   background-size: cover;
   background-position: center;
 }
@@ -1157,7 +1156,7 @@ footer.wp-block-group .footer-bottom,
   color: var(--navy-primary);
 }
 .page-contact .contact-faq__item summary:focus-visible {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 .page-contact .contact-faq__item[open] summary {
@@ -1315,7 +1314,7 @@ footer.wp-block-group .footer-bottom,
 .page-travaux-eleves .matiere-filtre:focus-visible,
 .page-si .matiere-filtre:focus-visible,
 .article-page .matiere-filtre:focus-visible {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 .page-travaux .matiere-filtre[aria-current], .page-travaux .matiere-filtre[aria-selected=true],
@@ -1556,7 +1555,7 @@ footer.wp-block-group .footer-bottom,
 .page-travaux-eleves .carte-matiere:focus-within,
 .page-si .carte-matiere:focus-within,
 .article-page .carte-matiere:focus-within {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 .page-travaux .carte-matiere__extrait,
@@ -1621,7 +1620,7 @@ footer.wp-block-group .footer-bottom,
   margin-bottom: 1.25rem;
   padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.75rem);
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
+  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-primary) 100%);
   color: var(--bg-cream);
 }
 .page-rubrique .rubrique-bandeau::after {
@@ -1925,7 +1924,7 @@ footer.wp-block-group .footer-bottom,
   box-shadow: 0 14px 34px rgba(4, 35, 78, 0.14);
 }
 .page-travaux-eleves .travaux-une:focus-within {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 .page-travaux-eleves .travaux-une__image {
@@ -2164,7 +2163,7 @@ footer.wp-block-group .footer-bottom,
   border-color: var(--border-card);
 }
 .page-visite .visite-etapes button:focus-visible {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 .page-visite .visite-etapes button[aria-selected=true] {
@@ -2552,7 +2551,7 @@ footer.wp-block-group .footer-bottom,
   margin-bottom: 2.5rem;
   padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1.25rem, 4.5vw, 3rem);
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
+  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-primary) 100%);
   color: var(--bg-cream);
 }
 .page-mot .mot-bandeau::after {
@@ -2846,8 +2845,8 @@ footer.wp-block-group .footer-bottom,
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 82% 50%;
+  object-fit: contain;
+  object-position: right center;
 }
 .si-hero__fond::after {
   content: "";
@@ -3098,7 +3097,7 @@ footer.wp-block-group .footer-bottom,
   box-shadow: 0 14px 30px rgba(4, 35, 78, 0.14);
 }
 .page-si .si-carte:focus-within {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3196,7 +3195,7 @@ footer.wp-block-group .footer-bottom,
   border: 0;
   border-bottom: 5px solid var(--si-accent);
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
+  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-primary) 100%);
 }
 .page-si .si-cta--fonce::after {
   content: "";
@@ -3348,7 +3347,7 @@ footer.wp-block-group .footer-bottom,
   text-decoration: none;
 }
 .article-page .article-rubrique:hover {
-  background: var(--navy-hover);
+  background: var(--navy-primary);
 }
 .article-page .article-titre {
   margin: 0 0 1rem;
@@ -3557,7 +3556,7 @@ footer.wp-block-group .footer-bottom,
   margin-bottom: 1.5rem;
   padding: 3.5rem 3.5rem 3.25rem;
   border-radius: 16px;
-  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-hover) 100%);
+  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-primary) 100%);
 }
 .page-vie .vie-hero::after {
   content: "";
@@ -3806,7 +3805,7 @@ footer.wp-block-group .footer-bottom,
   box-shadow: 0 10px 24px rgba(4, 35, 78, 0.12);
 }
 .page-vie .vie-carte:focus-within {
-  outline: 2px solid var(--navy-hover);
+  outline: 2px solid var(--navy-primary);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
