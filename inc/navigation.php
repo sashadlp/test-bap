@@ -21,34 +21,27 @@
 function les_renardiere_menu_principal() {
 	return array(
 		array(
-			'Le collège',
+			'Vie scolaire',
 			null,
 			array(
-				array(
-					'Vie scolaire',
-					null,
-					array(
-						array( 'Visite guidée de l’établissement', 'le-college/visite' ),
-						array( 'Infos pratiques', 'le-college/infos-pratiques' ),
-						array( 'Le mot de la principale', 'le-mot-du-principal' ),
-						array( 'Orientation', 'orientation' ),
-						array( 'Découverte des métiers', 'decouverte-des-metiers' ),
-					),
-				),
-				array(
-					'Vie au collège',
-					null,
-					array(
-						array( 'Les travaux des élèves', 'le-college/travaux-des-eleves' ),
-						array( 'Atelier Journalisme', 'atelier-journalisme' ),
-						array( 'Atelier Robotique', 'atelier-robotique' ),
-						array( 'Web Radio', 'web-radio' ),
-						array( 'Les éco-délégués', 'les-eco-delegues' ),
-						array( 'Conseil de la vie collégienne', 'conseil-de-la-vie-collegiene' ),
-						array( 'CHAM', 'cham' ),
-					),
-				),
-				array( 'Matières enseignées', 'actualite-matiere' ),
+				array( 'Visite guidée de l’établissement', 'le-college/visite' ),
+				array( 'Infos pratiques', 'le-college/infos-pratiques' ),
+				array( 'Le mot de la principale', 'le-mot-du-principal' ),
+				array( 'Orientation', 'orientation' ),
+				array( 'Découverte des métiers', 'decouverte-des-metiers' ),
+			),
+		),
+		array(
+			'Vie au collège',
+			null,
+			array(
+				array( 'Les travaux des élèves', 'le-college/travaux-des-eleves' ),
+				array( 'Atelier Journalisme', 'atelier-journalisme' ),
+				array( 'Atelier Robotique', 'atelier-robotique' ),
+				array( 'Web Radio', 'web-radio' ),
+				array( 'Les éco-délégués', 'les-eco-delegues' ),
+				array( 'Conseil de la vie collégienne', 'conseil-de-la-vie-collegiene' ),
+				array( 'CHAM', 'cham' ),
 			),
 		),
 		array(
@@ -59,6 +52,7 @@ function les_renardiere_menu_principal() {
 				array( 'Section internationale américaine', 'si-anglais' ),
 			),
 		),
+		array( 'Matières enseignées', 'actualite-matiere' ),
 		array( 'Classe ULIS', 'classe-ulis' ),
 		array( 'Actualités', 'actualites' ), // Page des articles (Réglages → Lecture).
 		array( 'Contact', 'contact' ),

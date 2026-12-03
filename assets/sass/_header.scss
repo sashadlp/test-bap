@@ -153,7 +153,7 @@ header.wp-block-group {
       }
     }
 
-    // Sous-rubrique qui ouvre un autre sous-menu (Le collège → ‹ Vie scolaire).
+    // Sous-rubrique qui ouvre un autre sous-menu (si on en imbrique un dans inc/navigation.php).
     // Le menu est aligné à droite : WordPress ouvre ce sous-menu vers la gauche, d'où la flèche à gauche.
     .wp-block-navigation__submenu-container .has-child > .wp-block-navigation-item__content {
       display: flex;
@@ -180,19 +180,31 @@ header.wp-block-group {
     }
   }
 
-  // Recherche (inc/navigation.php) : carré bleu marine, le champ s'ouvre à gauche au clic.
+  // Le logo garde sa taille, même quand le menu est long.
+  .header-inner > figure,
+  .header-brand {
+    flex-shrink: 0;
+  }
+
+  // Recherche (inc/navigation.php) : carré bleu marine. Au clic, le champ s'ouvre à gauche,
+  // par-dessus le menu : il ne pousse pas les liens et ne déforme pas l'en-tête.
   .header-recherche {
+    position: relative;
     flex-shrink: 0;
     margin: 0 0 0 -0.75rem; // Même écart qu'entre les liens du menu.
 
     .wp-block-search__inside-wrapper {
       align-items: center;
-      gap: 0.4rem;
       padding: 0 !important;
       border: 0 !important;
     }
 
     .wp-block-search__input {
+      position: absolute;
+      top: 0;
+      right: calc(100% + 0.4rem);
+      z-index: 2;
+      width: min(18rem, 70vw);
       height: 2.5rem;
       padding: 0 0.75rem;
       border: 1px solid var(--border-card);
@@ -200,6 +212,12 @@ header.wp-block-group {
       background: var(--white, #fff);
       color: var(--text-dark);
       font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
+    }
+
+    // Champ fermé (WordPress met sa largeur à 0) : rien ne dépasse.
+    &.wp-block-search__searchfield-hidden .wp-block-search__input {
+      box-shadow: none;
     }
 
     .wp-block-search__button {

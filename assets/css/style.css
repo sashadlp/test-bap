@@ -353,20 +353,31 @@ header.wp-block-group .wp-block-navigation .wp-block-navigation__responsive-cont
   height: 28px;
   fill: currentColor;
 }
+.site-header .header-inner > figure,
+.site-header .header-brand,
+header.wp-block-group .header-inner > figure,
+header.wp-block-group .header-brand {
+  flex-shrink: 0;
+}
 .site-header .header-recherche,
 header.wp-block-group .header-recherche {
+  position: relative;
   flex-shrink: 0;
   margin: 0 0 0 -0.75rem;
 }
 .site-header .header-recherche .wp-block-search__inside-wrapper,
 header.wp-block-group .header-recherche .wp-block-search__inside-wrapper {
   align-items: center;
-  gap: 0.4rem;
   padding: 0 !important;
   border: 0 !important;
 }
 .site-header .header-recherche .wp-block-search__input,
 header.wp-block-group .header-recherche .wp-block-search__input {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.4rem);
+  z-index: 2;
+  width: min(18rem, 70vw);
   height: 2.5rem;
   padding: 0 0.75rem;
   border: 1px solid var(--border-card);
@@ -374,6 +385,11 @@ header.wp-block-group .header-recherche .wp-block-search__input {
   background: var(--white, #fff);
   color: var(--text-dark);
   font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
+}
+.site-header .header-recherche.wp-block-search__searchfield-hidden .wp-block-search__input,
+header.wp-block-group .header-recherche.wp-block-search__searchfield-hidden .wp-block-search__input {
+  box-shadow: none;
 }
 .site-header .header-recherche .wp-block-search__button,
 header.wp-block-group .header-recherche .wp-block-search__button {
