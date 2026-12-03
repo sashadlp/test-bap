@@ -107,13 +107,15 @@ add_filter( 'render_block', 'les_renardiere_nav_lien_actuel', 10, 2 );
  * Menus : une entrée qui a des sous-menus (Vie scolaire, Vie au collège…) n'est pas une page.
  *
  * Son libellé n'a plus de lien, quelle que soit l'adresse saisie dans l'éditeur (page, « # »…) :
- * au survol, il ouvre seulement le sous-menu. Le bouton flèche reste là pour le clavier.
+ * au survol, il ouvre seulement le sous-menu. Pour le clavier : le bouton flèche, ou, sans flèche
+ * (menu de l'en-tête, inc/navigation.php), le libellé lui-même peut recevoir le focus.
  *
- * @param string $block_content HTML du bloc.
- * @param array  $block         Bloc (nom et attributs).
+ * @param string        $block_content HTML du bloc.
+ * @param array         $block         Bloc (nom et attributs).
+ * @param WP_Block|null $instance      Bloc rendu (pour savoir si la flèche est affichée).
  * @return string
  */
-function les_renardiere_nav_rubrique_sans_lien( $block_content, $block ) {
+function les_renardiere_nav_rubrique_sans_lien( $block_content, $block, $instance = null ) {
 	if ( 'core/navigation-submenu' !== $block['blockName'] ) {
 		return $block_content;
 	}
@@ -124,11 +126,15 @@ function les_renardiere_nav_rubrique_sans_lien( $block_content, $block ) {
 	if ( $html->next_tag( 'li' ) && $html->next_tag() && 'A' === $html->get_tag() && $html->has_class( 'wp-block-navigation-item__content' ) ) {
 		$html->remove_attribute( 'href' );
 		$html->remove_attribute( 'aria-current' );
+
+		if ( $instance instanceof WP_Block && empty( $instance->context['showSubmenuIcon'] ) ) {
+			$html->set_attribute( 'tabindex', '0' );
+		}
 	}
 
 	return $html->get_updated_html();
 }
-add_filter( 'render_block', 'les_renardiere_nav_rubrique_sans_lien', 10, 2 );
+add_filter( 'render_block', 'les_renardiere_nav_rubrique_sans_lien', 10, 3 );
 
 /**
  * Rubrique principale d'un article : sa catégorie la plus précise (une sous-catégorie si

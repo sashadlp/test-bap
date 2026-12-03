@@ -153,6 +153,21 @@ header.wp-block-group {
       }
     }
 
+    // Sous-rubrique qui ouvre un autre sous-menu (Le collège → ‹ Vie scolaire).
+    // Le menu est aligné à droite : WordPress ouvre ce sous-menu vers la gauche, d'où la flèche à gauche.
+    .wp-block-navigation__submenu-container .has-child > .wp-block-navigation-item__content {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+
+      &::before {
+        content: '‹';
+        font-size: 1.1rem;
+        line-height: 1;
+        color: var(--navy-primary);
+      }
+    }
+
     // Bouton burger (téléphone, affiché par WordPress sous 600px).
     .wp-block-navigation__responsive-container-open {
       color: var(--navy-primary);
@@ -161,6 +176,58 @@ header.wp-block-group {
         width: 28px;
         height: 28px;
         fill: currentColor;
+      }
+    }
+  }
+
+  // Recherche (inc/navigation.php) : carré bleu marine, le champ s'ouvre à gauche au clic.
+  .header-recherche {
+    flex-shrink: 0;
+    margin: 0 0 0 -0.75rem; // Même écart qu'entre les liens du menu.
+
+    .wp-block-search__inside-wrapper {
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+
+    .wp-block-search__input {
+      height: 2.5rem;
+      padding: 0 0.75rem;
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      background: var(--white, #fff);
+      color: var(--text-dark);
+      font-size: 0.9rem;
+    }
+
+    .wp-block-search__button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0;
+      border-radius: 4px;
+      background: var(--navy-primary) !important;
+      color: var(--white, #fff) !important;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+
+      svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        min-width: 0;
+        min-height: 0;
+        fill: currentColor;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: var(--text-dark) !important;
       }
     }
   }
@@ -221,6 +288,11 @@ header.wp-block-group {
 
   .wp-block-navigation__submenu-icon {
     display: none;
+  }
+
+  // Sous-rubriques imbriquées : déjà dépliées sur téléphone, pas de flèche.
+  .wp-block-navigation__submenu-container .has-child > .wp-block-navigation-item__content::before {
+    content: none;
   }
 
   .has-child .wp-block-navigation__submenu-container {

@@ -138,6 +138,11 @@ require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/template-functions.php';
 
 /**
+ * Menu de l'en-tête (liens + bouton de recherche).
+ */
+require get_template_directory() . '/inc/navigation.php';
+
+/**
  * Load Jetpack compatibility file.
  */
 if ( defined( 'JETPACK__VERSION' ) ) {
