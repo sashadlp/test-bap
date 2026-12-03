@@ -66,12 +66,8 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
   // Bandeaux bleu marine en haut et en bas du cadre (120 px de haut sur la maquette),
   // phrase facultative en orange italique, centrée.
   .article-bandeau {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: clamp(4.5rem, 8.33vw, 7.5rem);
     margin: 0;
-    padding: 1rem 1.5rem;
+    padding: clamp(1.4rem, 2.8vw, 2.6rem) 1.5rem;
     background: var(--navy-primary);
     color: var(--orange);
     font-size: clamp(1.2rem, 2.2vw, 1.6rem);
@@ -79,6 +75,18 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
     font-weight: 500;
     line-height: 1.4;
     text-align: center;
+
+    // Date de publication (bandeau du bas sans phrase) : plus discrète.
+    &--date {
+      color: var(--bg-cream);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      font-style: normal;
+      letter-spacing: 0.03em;
+
+      time {
+        color: var(--orange);
+      }
+    }
   }
 
   // Colonne de texte centrée dans le cadre (au moins 115 px de chaque côté, comme la maquette).
@@ -115,11 +123,15 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
       margin: 0 0 1.1em;
     }
 
-    // Première lettre agrandie (comme sur la maquette).
+    // Lettrine : première lettre en grand, en Ledger bleu marine, sur trois lignes.
     > p:first-child::first-letter,
     > div:first-child > p:first-child::first-letter {
-      font-size: 1.8em;
-      line-height: 1;
+      float: left;
+      margin: 0.12em 0.12em 0 0;
+      color: var(--navy-primary);
+      font-family: 'Ledger', Georgia, serif;
+      font-size: 3.6em;
+      line-height: 0.8;
     }
 
     h2,
@@ -148,6 +160,7 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
       max-width: 100%;
       height: auto;
       border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 31, 74, 0.15);
     }
 
     p:has(> img),

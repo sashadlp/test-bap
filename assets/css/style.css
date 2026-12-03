@@ -3335,12 +3335,8 @@ footer.wp-block-group .footer-bottom,
   border: 4px solid var(--orange);
 }
 .article-page .article-bandeau {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: clamp(4.5rem, 8.33vw, 7.5rem);
   margin: 0;
-  padding: 1rem 1.5rem;
+  padding: clamp(1.4rem, 2.8vw, 2.6rem) 1.5rem;
   background: var(--navy-primary);
   color: var(--orange);
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
@@ -3348,6 +3344,15 @@ footer.wp-block-group .footer-bottom,
   font-weight: 500;
   line-height: 1.4;
   text-align: center;
+}
+.article-page .article-bandeau--date {
+  color: var(--bg-cream);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-style: normal;
+  letter-spacing: 0.03em;
+}
+.article-page .article-bandeau--date time {
+  color: var(--orange);
 }
 .article-page .article-contenu {
   padding: clamp(1.75rem, 3.3vw, 3rem) max(clamp(1.25rem, 8vw, 7.1875rem), (100% - 46rem) / 2);
@@ -3376,8 +3381,12 @@ footer.wp-block-group .footer-bottom,
 }
 .article-page .article-contenu > p:first-child::first-letter,
 .article-page .article-contenu > div:first-child > p:first-child::first-letter {
-  font-size: 1.8em;
-  line-height: 1;
+  float: left;
+  margin: 0.12em 0.12em 0 0;
+  color: var(--navy-primary);
+  font-family: "Ledger", Georgia, serif;
+  font-size: 3.6em;
+  line-height: 0.8;
 }
 .article-page .article-contenu h2,
 .article-page .article-contenu h3,
@@ -3401,6 +3410,7 @@ footer.wp-block-group .footer-bottom,
   max-width: 100%;
   height: auto;
   border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 31, 74, 0.15);
 }
 .article-page .article-contenu p:has(> img),
 .article-page .article-contenu figure,

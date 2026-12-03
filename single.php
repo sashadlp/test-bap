@@ -52,13 +52,27 @@ $les_renardiere_travaux = les_renardiere_page_url( 'travaux-des-eleves' );
 				</header>
 
 				<?php
-				// Bandeaux bleus en haut et en bas du cadre (maquette) : phrase facultative,
-				// à saisir dans les champs personnalisés « citation_haut » et « citation_bas » de l'article.
+				// Bandeaux bleus en haut et en bas du cadre (maquette) : une phrase à saisir dans les champs
+				// personnalisés « citation_haut » et « citation_bas » de l'article.
+				// Sans phrase : la rubrique en haut, la date de publication en bas.
 				$les_renardiere_citation_haut = get_post_meta( get_the_ID(), 'citation_haut', true );
 				$les_renardiere_citation_bas  = get_post_meta( get_the_ID(), 'citation_bas', true );
+				$les_renardiere_date          = sprintf(
+					/* translators: %s: date de publication. */
+					esc_html__( 'Article publié le %s', 'les-renardiere' ),
+					'<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date( 'j F Y' ) ) . '</time>'
+				);
 				?>
 				<div class="article-cadre">
-					<p class="article-bandeau"><?php echo $les_renardiere_citation_haut ? esc_html( '“' . $les_renardiere_citation_haut . '”' ) : ''; ?></p>
+					<p class="article-bandeau">
+						<?php
+						if ( $les_renardiere_citation_haut ) {
+							echo esc_html( '“' . $les_renardiere_citation_haut . '”' );
+						} else {
+							echo esc_html( $les_renardiere_rubrique ? $les_renardiere_rubrique->name : __( 'Actualité du collège', 'les-renardiere' ) );
+						}
+						?>
+					</p>
 
 					<div class="entry-content article-contenu">
 						<?php
@@ -73,20 +87,18 @@ $les_renardiere_travaux = les_renardiere_page_url( 'travaux-des-eleves' );
 						?>
 					</div><!-- .entry-content -->
 
-					<p class="article-bandeau"><?php echo $les_renardiere_citation_bas ? esc_html( '“' . $les_renardiere_citation_bas . '”' ) : ''; ?></p>
+					<?php if ( $les_renardiere_citation_bas ) : ?>
+						<p class="article-bandeau"><?php echo esc_html( '“' . $les_renardiere_citation_bas . '”' ); ?></p>
+					<?php else : ?>
+						<p class="article-bandeau article-bandeau--date"><?php echo $les_renardiere_date; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé plus haut. ?></p>
+					<?php endif; ?>
 				</div>
 
-				<footer class="article-pied">
-					<p class="article-date">
-						<?php
-						printf(
-							/* translators: %s: date de publication. */
-							esc_html__( 'Article publié le %s', 'les-renardiere' ),
-							'<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date( 'j F Y' ) ) . '</time>'
-						);
-						?>
-					</p>
-				</footer>
+				<?php if ( $les_renardiere_citation_bas ) : ?>
+					<footer class="article-pied">
+						<p class="article-date"><?php echo $les_renardiere_date; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé plus haut. ?></p>
+					</footer>
+				<?php endif; ?>
 
 			</article><!-- #post-<?php the_ID(); ?> -->
 
