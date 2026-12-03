@@ -41,13 +41,13 @@ $les_renardiere_news = new WP_Query(
 					<?php endif; ?>
 					<?php
 					// Chaque bouton n'apparaît que si sa page (slug « infos-pratiques », « contact ») est publiée.
-					$les_renardiere_url_infos   = les_renardiere_page_url( 'infos-pratiques' );
+					$les_renardiere_url_si    = les_renardiere_page_url( 'section-internationale' );
 					$les_renardiere_url_contact = les_renardiere_page_url( 'contact' );
 					?>
-					<?php if ( $les_renardiere_url_infos || $les_renardiere_url_contact ) : ?>
+					<?php if ( $les_renardiere_url_si || $les_renardiere_url_contact ) : ?>
 						<div class="hero-college__buttons">
-							<?php if ( $les_renardiere_url_infos ) : ?>
-								<a class="btn-rentree" href="<?php echo esc_url( $les_renardiere_url_infos ); ?>"><?php esc_html_e( 'Infos de rentrée', 'les-renardiere' ); ?></a>
+							<?php if ( $les_renardiere_url_si ) : ?>
+								<a class="btn-rentree" href="<?php echo esc_url( $les_renardiere_url_si ); ?>"><?php esc_html_e( 'Section Internationale', 'les-renardiere' ); ?></a>
 							<?php endif; ?>
 							<?php if ( $les_renardiere_url_contact ) : ?>
 								<a class="btn-contact-hero" href="<?php echo esc_url( $les_renardiere_url_contact ); ?>"><?php esc_html_e( 'Contacter le collège', 'les-renardiere' ); ?></a>

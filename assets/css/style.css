@@ -28,7 +28,7 @@
 body,
 .editor-styles-wrapper,
 .wp-site-blocks {
-  background: var(--bg-cream) !important;
+  background: var(--bleu-alice) !important;
   color: var(--text-dark) !important;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;
@@ -143,7 +143,7 @@ a:hover {
 header.wp-block-group {
   position: relative;
   z-index: 20;
-  background-color: var(--bg-cream) !important;
+  background-color: var(--bleu-alice) !important;
   border-bottom: 1px solid var(--border-card);
   padding: 0.9rem 2rem !important;
 }
@@ -431,9 +431,9 @@ header.wp-block-group .wp-block-navigation .wp-block-navigation__responsive-cont
 
 .btn-contact-hero,
 .wp-block-button.is-style-secondary .wp-block-button__link {
-  background-color: var(--bg-cream) !important;
-  color: var(--navy-primary) !important;
-  border: 2px solid var(--navy-primary) !important;
+  background-color: var(--navy-primary) !important;
+  color: var(--bg-cream) !important;
+  border: 1px solid var(--navy-primary) !important;
   border-radius: 0px;
   padding: 0.65rem 1.25rem;
   font-weight: 600;
@@ -1260,7 +1260,7 @@ footer.wp-block-group .footer-bottom,
   z-index: 5;
   margin: 0 -1.5rem 2rem;
   padding: 0.75rem 1.5rem;
-  background: var(--bg-cream);
+  background: var(--bleu-alice);
   border-bottom: 1px solid var(--border-card);
 }
 .page-travaux .matiere-filtres__liste,
@@ -4198,14 +4198,18 @@ footer.wp-block-group .footer-bottom,
   color: var(--navy-primary) !important;
 }
 .hero-college .hero-college__buttons .btn-contact-hero {
-  background-color: transparent !important;
-  border-color: var(--navy-primary) !important;
-  color: var(--navy-primary) !important;
+  background-color: var(--navy-primary) !important;
+  color: var(--bg-cream) !important;
 }
-.hero-college .hero-college__buttons .btn-rentree:hover,
+.hero-college .hero-college__buttons .btn-rentree:hover {
+  background-color: var(--navy-primary) !important;
+  color: var(--bg-cream) !important;
+  text-decoration: none;
+}
 .hero-college .hero-college__buttons .btn-contact-hero:hover {
   background-color: var(--bg-cream) !important;
   color: var(--navy-primary) !important;
+  border-color: var(--navy-primary) !important;
   text-decoration: none;
 }
 
