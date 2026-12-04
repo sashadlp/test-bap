@@ -3,6 +3,16 @@
 // Champ de recherche ouvert : écart sous la ligne du menu et hauteur.
 $recherche-ecart: 0.5rem;
 $recherche-hauteur: 2.5rem;
+$recherche-largeur: 18rem;
+$recherche-bouton: 2.5rem; // Côté du bouton carré.
+$recherche-duree: 0.2s; // Fondu du champ et agrandissement de l'en-tête.
+
+// En-tête : marge à gauche et à droite, largeur maximale de la ligne du menu.
+$entete-marge: 2rem;
+$entete-largeur: 1200px;
+
+// Largeur du champ de recherche, réduite sur petit écran pour rester dans l'en-tête.
+$recherche-largeur-css: min(#{$recherche-largeur}, calc(100vw - 2 * #{$entete-marge}));
 
 .site-header,
 header.wp-block-group {
@@ -11,10 +21,10 @@ header.wp-block-group {
   z-index: 20;
   background-color: var(--bleu-alice) !important;
   border-bottom: 1px solid var(--border-card);
-  padding: 0.9rem 2rem !important;
+  padding: 0.9rem $entete-marge !important;
 
   .header-inner {
-    max-width: 1200px;
+    max-width: $entete-largeur;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -193,11 +203,19 @@ header.wp-block-group {
     flex-shrink: 0;
   }
 
-  // Recherche (inc/navigation.php) : carré bleu marine. Au clic, le champ s'ouvre sous la ligne
-  // du menu, aligné à droite, sans pousser ni cacher les rubriques. L'en-tête s'agrandit pour
-  // le contenir : le champ reste dans l'en-tête, posé contre sa bordure du bas.
+  // Recherche (inc/navigation.php) : carré bleu marine. Au clic, le champ apparaît sous la ligne
+  // du menu, son bord droit aligné sur celui du bouton, sans pousser ni cacher les rubriques.
+  // L'en-tête s'agrandit pour le contenir : le champ reste dans l'en-tête, contre sa bordure du bas.
+  // Ouverture et fermeture se font en fondu, en même temps que l'en-tête change de hauteur.
   .header-inner {
-    position: relative; // Repère du champ de recherche ouvert.
+    position: relative; // Repère du champ de recherche.
+  }
+
+  transition: padding-bottom $recherche-duree ease;
+
+  // Recherche ouverte : place sous la ligne du menu = écart + hauteur du champ.
+  &:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) {
+    padding-bottom: calc(#{$recherche-ecart} + #{$recherche-hauteur}) !important;
   }
 
   .header-recherche {
@@ -206,58 +224,59 @@ header.wp-block-group {
     min-width: 0;
     margin: 0 0 0 -0.75rem; // Même écart qu'entre les liens du menu.
 
-    &:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
-      position: absolute;
-      top: calc(100% + #{$recherche-ecart});
-      right: 0;
-      z-index: 2;
-      width: min(18rem, calc(100vw - 4rem));
-      height: $recherche-hauteur;
-      margin-right: 0;
-    }
-  }
-
-  // Recherche ouverte : place sous la ligne du menu = écart + hauteur du champ.
-  transition: padding-bottom 0.15s ease;
-
-  &:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) {
-    padding-bottom: calc(#{$recherche-ecart} + #{$recherche-hauteur}) !important;
-  }
-
-  .header-recherche {
-
     .wp-block-search__inside-wrapper {
       align-items: center;
-      width: 100%;
       padding: 0 !important;
       border: 0 !important;
     }
 
+    // Ouvert ou fermé, le champ reste au même endroit : seule sa visibilité change.
     .wp-block-search__input {
-      flex: 1 1 auto;
-      width: 100%;
-      min-width: 0;
-      height: 2.5rem;
-      margin-right: 0.4rem;
+      position: absolute;
+      top: calc(100% + #{$recherche-ecart});
+      right: 0; // Bord droit du bouton, dernier élément de la ligne.
+      z-index: 2;
+      width: $recherche-largeur-css;
+      height: $recherche-hauteur;
+      margin: 0;
       padding: 0 0.75rem;
       border: 1px solid var(--border-card);
       border-radius: 4px;
       background: var(--white, #fff);
       color: var(--text-dark);
       font-size: 0.9rem;
+      transition:
+        opacity $recherche-duree ease,
+        transform $recherche-duree ease,
+        visibility 0s;
     }
 
-    // Champ fermé (WordPress met sa largeur à 0) : pas d'écart avant le bouton.
-    &.wp-block-search__searchfield-hidden .wp-block-search__input {
-      margin-right: 0;
+    // Fermé : WordPress réduit le champ à une largeur nulle, ce qui le fait sauter dans la ligne
+    // du menu. On lui garde sa taille et on le cache en fondu, avec un léger glissement vers le haut.
+    // (.wp-block-search est répété pour l'emporter sur les !important de WordPress.)
+    &.wp-block-search.wp-block-search__searchfield-hidden .wp-block-search__input {
+      width: $recherche-largeur-css !important;
+      padding-right: 0.75rem !important;
+      padding-left: 0.75rem !important;
+      border-right-width: 1px !important;
+      border-left-width: 1px !important;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-0.4rem);
+      pointer-events: none;
+      // La visibilité change à la fin du fondu, pour qu'on le voie disparaître.
+      transition:
+        opacity $recherche-duree ease,
+        transform $recherche-duree ease,
+        visibility 0s linear $recherche-duree;
     }
 
     .wp-block-search__button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 2.5rem;
-      height: 2.5rem;
+      width: $recherche-bouton;
+      height: $recherche-bouton;
       margin: 0 !important;
       padding: 0 !important;
       border: 0;

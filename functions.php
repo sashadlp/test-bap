@@ -120,6 +120,19 @@ function les_renardiere_scripts() {
 		file_exists( $les_renardiere_css ) ? filemtime( $les_renardiere_css ) : LES_RENARDIERE_VERSION
 	);
 
+	// Recherche de l'en-tête : le bouton referme le champ quand il est vide.
+	$les_renardiere_js_recherche = get_template_directory() . '/assets/js/recherche.js';
+	wp_enqueue_script(
+		'les-renardiere-recherche',
+		get_template_directory_uri() . '/assets/js/recherche.js',
+		array(),
+		file_exists( $les_renardiere_js_recherche ) ? filemtime( $les_renardiere_js_recherche ) : LES_RENARDIERE_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
