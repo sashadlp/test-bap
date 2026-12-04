@@ -137,9 +137,12 @@ header.wp-block-group {
         line-height: 1.35;
         white-space: normal;
 
+        transition: background-color 0.15s ease;
+
+        // Survol d'une sous-page (Vie scolaire, Vie au collège, Section internationale) : fond gris.
         &:hover,
         &:focus-visible {
-          background: var(--bg-cream);
+          background: var(--gris-survol);
           color: var(--navy-primary) !important;
           text-decoration: none;
         }

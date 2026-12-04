@@ -8,6 +8,7 @@
   --orange: #FFAD4C;
   --bleu-alice: #E7F0FB;
   --cafe-fonce: #291D12;
+  --gris-survol: #E2E2E2;
   --font-main: Inter, Segoe UI, system-ui, sans-serif;
 }
 
@@ -301,6 +302,7 @@ header.wp-block-group .wp-block-navigation .has-child .wp-block-navigation__subm
   font-size: 0.87rem;
   line-height: 1.35;
   white-space: normal;
+  transition: background-color 0.15s ease;
 }
 .site-header .header-nav .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover, .site-header .header-nav .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible,
 .site-header .wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
@@ -309,7 +311,7 @@ header.wp-block-group .header-nav .has-child .wp-block-navigation__submenu-conta
 header.wp-block-group .header-nav .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible,
 header.wp-block-group .wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
 header.wp-block-group .wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible {
-  background: var(--bg-cream);
+  background: var(--gris-survol);
   color: var(--navy-primary) !important;
   text-decoration: none;
 }

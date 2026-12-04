@@ -7,6 +7,7 @@ $border-card: #001F4A;
 $orange : #FFAD4C;
 $bleu-alice:#E7F0FB;
 $cafe-fonce:#291D12;
+$gris-survol: #E2E2E2; // Survol des sous-menus de l'en-tête.
 $font-main: 'Inter', 'Segoe UI', system-ui, sans-serif;
 
 // Exposition en variables CSS natives
@@ -19,5 +20,6 @@ $font-main: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --orange: #{$orange};
   --bleu-alice: #{$bleu-alice};
   --cafe-fonce: #{$cafe-fonce};
+  --gris-survol: #{$gris-survol};
   --font-main: #{$font-main};
 }
