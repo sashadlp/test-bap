@@ -189,38 +189,68 @@ header.wp-block-group {
     flex-shrink: 0;
   }
 
-  // Recherche (inc/navigation.php) : carré bleu marine. Au clic, le champ s'ouvre à gauche,
-  // par-dessus le menu : il ne pousse pas les liens et ne déforme pas l'en-tête.
+  // Recherche (inc/navigation.php) : carré bleu marine. Au clic, le champ s'ouvre dans la ligne
+  // du menu, à droite des rubriques (juste avant le bouton) : les rubriques se décalent à gauche.
+  // Le champ prend la place libre entre les rubriques et le bouton (15rem au plus, 8rem au moins).
   .header-recherche {
     position: relative;
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    min-width: 0;
     margin: 0 0 0 -0.75rem; // Même écart qu'entre les liens du menu.
+
+    &:not(.wp-block-search__searchfield-hidden) {
+      flex: 0 1 calc(15rem + 2.9rem);
+      min-width: calc(8rem + 2.9rem);
+
+      // Téléphone : pas de place dans la ligne, le champ s'ouvre sous le bouton.
+      @media (max-width: 599px) {
+        flex: 0 0 auto;
+        min-width: 0;
+
+        .wp-block-search__input {
+          position: absolute;
+          top: calc(100% + 0.5rem);
+          right: 0;
+          z-index: 2;
+          width: min(18rem, calc(100vw - 3rem));
+          margin-right: 0;
+          box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
+        }
+      }
+    }
+  }
+
+  // Recherche ouverte : les rubriques se resserrent pour laisser de la place au champ.
+  .header-inner:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) .header-nav .wp-block-navigation__container {
+    gap: 0.8rem;
+  }
+
+  .header-recherche {
 
     .wp-block-search__inside-wrapper {
       align-items: center;
+      width: 100%;
       padding: 0 !important;
       border: 0 !important;
     }
 
     .wp-block-search__input {
-      position: absolute;
-      top: 0;
-      right: calc(100% + 0.4rem);
-      z-index: 2;
-      width: min(18rem, 70vw);
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
       height: 2.5rem;
+      margin-right: 0.4rem;
       padding: 0 0.75rem;
       border: 1px solid var(--border-card);
       border-radius: 4px;
       background: var(--white, #fff);
       color: var(--text-dark);
       font-size: 0.9rem;
-      box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
     }
 
-    // Champ fermé (WordPress met sa largeur à 0) : rien ne dépasse.
+    // Champ fermé (WordPress met sa largeur à 0) : pas d'écart avant le bouton.
     &.wp-block-search__searchfield-hidden .wp-block-search__input {
-      box-shadow: none;
+      margin-right: 0;
     }
 
     .wp-block-search__button {
@@ -250,6 +280,20 @@ header.wp-block-group {
       &:focus-visible {
         background: var(--text-dark) !important;
       }
+    }
+  }
+}
+
+// Écran moyen (tablette, petit portable) : logo + 7 rubriques + recherche ne tiennent pas sur une
+// ligne (l'en-tête fait 1200px au plus). WordPress ne passe au burger que sous 600px : on le fait plus tôt.
+@media (min-width: 600px) and (max-width: 1263px) {
+  .site-header .header-nav {
+    .wp-block-navigation__responsive-container-open:not(.always-shown) {
+      display: flex;
+    }
+
+    .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+      display: none;
     }
   }
 }

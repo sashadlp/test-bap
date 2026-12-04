@@ -364,34 +364,60 @@ header.wp-block-group .header-brand {
 .site-header .header-recherche,
 header.wp-block-group .header-recherche {
   position: relative;
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  min-width: 0;
   margin: 0 0 0 -0.75rem;
+}
+.site-header .header-recherche:not(.wp-block-search__searchfield-hidden),
+header.wp-block-group .header-recherche:not(.wp-block-search__searchfield-hidden) {
+  flex: 0 1 17.9rem;
+  min-width: 10.9rem;
+}
+@media (max-width: 599px) {
+  .site-header .header-recherche:not(.wp-block-search__searchfield-hidden),
+  header.wp-block-group .header-recherche:not(.wp-block-search__searchfield-hidden) {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .site-header .header-recherche:not(.wp-block-search__searchfield-hidden) .wp-block-search__input,
+  header.wp-block-group .header-recherche:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 2;
+    width: min(18rem, 100vw - 3rem);
+    margin-right: 0;
+    box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
+  }
+}
+.site-header .header-inner:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) .header-nav .wp-block-navigation__container,
+header.wp-block-group .header-inner:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) .header-nav .wp-block-navigation__container {
+  gap: 0.8rem;
 }
 .site-header .header-recherche .wp-block-search__inside-wrapper,
 header.wp-block-group .header-recherche .wp-block-search__inside-wrapper {
   align-items: center;
+  width: 100%;
   padding: 0 !important;
   border: 0 !important;
 }
 .site-header .header-recherche .wp-block-search__input,
 header.wp-block-group .header-recherche .wp-block-search__input {
-  position: absolute;
-  top: 0;
-  right: calc(100% + 0.4rem);
-  z-index: 2;
-  width: min(18rem, 70vw);
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
   height: 2.5rem;
+  margin-right: 0.4rem;
   padding: 0 0.75rem;
   border: 1px solid var(--border-card);
   border-radius: 4px;
   background: var(--white, #fff);
   color: var(--text-dark);
   font-size: 0.9rem;
-  box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
 }
 .site-header .header-recherche.wp-block-search__searchfield-hidden .wp-block-search__input,
 header.wp-block-group .header-recherche.wp-block-search__searchfield-hidden .wp-block-search__input {
-  box-shadow: none;
+  margin-right: 0;
 }
 .site-header .header-recherche .wp-block-search__button,
 header.wp-block-group .header-recherche .wp-block-search__button {
@@ -423,6 +449,14 @@ header.wp-block-group .header-recherche .wp-block-search__button:focus-visible {
   background: var(--text-dark) !important;
 }
 
+@media (min-width: 600px) and (max-width: 1263px) {
+  .site-header .header-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+    display: flex;
+  }
+  .site-header .header-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+    display: none;
+  }
+}
 .site-header .wp-block-navigation__responsive-container.is-menu-open {
   padding: 1.25rem 1.5rem 2rem;
   background: var(--bg-cream) !important;

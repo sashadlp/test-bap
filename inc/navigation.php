@@ -152,7 +152,7 @@ function les_renardiere_nav_entete( $pre_render, $parsed_block ) {
 		'attrs'        => array(
 			'label'               => __( 'Rechercher', 'les-renardiere' ),
 			'showLabel'           => false,
-			'placeholder'         => __( 'Rechercher sur le site…', 'les-renardiere' ),
+			'placeholder'         => __( 'Rechercher…', 'les-renardiere' ),
 			'buttonText'          => __( 'Rechercher', 'les-renardiere' ),
 			'buttonPosition'      => 'button-only',
 			'buttonUseIcon'       => true,
