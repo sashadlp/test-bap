@@ -1,5 +1,9 @@
 @use 'variables' as *;
 
+// Champ de recherche ouvert : écart sous la ligne du menu et hauteur.
+$recherche-ecart: 0.5rem;
+$recherche-hauteur: 2.5rem;
+
 .site-header,
 header.wp-block-group {
   // Au-dessus du contenu (ex. filtres collants de la page matières) : les menus déroulants passent devant.
@@ -189,40 +193,35 @@ header.wp-block-group {
     flex-shrink: 0;
   }
 
-  // Recherche (inc/navigation.php) : carré bleu marine. Au clic, le champ s'ouvre dans la ligne
-  // du menu, à droite des rubriques (juste avant le bouton) : les rubriques se décalent à gauche.
-  // Le champ prend la place libre entre les rubriques et le bouton (15rem au plus, 8rem au moins).
+  // Recherche (inc/navigation.php) : carré bleu marine. Au clic, le champ s'ouvre sous la ligne
+  // du menu, aligné à droite, sans pousser ni cacher les rubriques. L'en-tête s'agrandit pour
+  // le contenir : le champ reste dans l'en-tête, posé contre sa bordure du bas.
+  .header-inner {
+    position: relative; // Repère du champ de recherche ouvert.
+  }
+
   .header-recherche {
-    position: relative;
+    position: static; // Le champ se place par rapport à .header-inner, pas au bouton.
     flex: 0 0 auto;
     min-width: 0;
     margin: 0 0 0 -0.75rem; // Même écart qu'entre les liens du menu.
 
-    &:not(.wp-block-search__searchfield-hidden) {
-      flex: 0 1 calc(15rem + 2.9rem);
-      min-width: calc(8rem + 2.9rem);
-
-      // Téléphone : pas de place dans la ligne, le champ s'ouvre sous le bouton.
-      @media (max-width: 599px) {
-        flex: 0 0 auto;
-        min-width: 0;
-
-        .wp-block-search__input {
-          position: absolute;
-          top: calc(100% + 0.5rem);
-          right: 0;
-          z-index: 2;
-          width: min(18rem, calc(100vw - 3rem));
-          margin-right: 0;
-          box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
-        }
-      }
+    &:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+      position: absolute;
+      top: calc(100% + #{$recherche-ecart});
+      right: 0;
+      z-index: 2;
+      width: min(18rem, calc(100vw - 4rem));
+      height: $recherche-hauteur;
+      margin-right: 0;
     }
   }
 
-  // Recherche ouverte : les rubriques se resserrent pour laisser de la place au champ.
-  .header-inner:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) .header-nav .wp-block-navigation__container {
-    gap: 0.8rem;
+  // Recherche ouverte : place sous la ligne du menu = écart + hauteur du champ.
+  transition: padding-bottom 0.15s ease;
+
+  &:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) {
+    padding-bottom: calc(#{$recherche-ecart} + #{$recherche-hauteur}) !important;
   }
 
   .header-recherche {

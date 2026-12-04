@@ -361,38 +361,34 @@ header.wp-block-group .header-inner > figure,
 header.wp-block-group .header-brand {
   flex-shrink: 0;
 }
+.site-header .header-inner,
+header.wp-block-group .header-inner {
+  position: relative;
+}
 .site-header .header-recherche,
 header.wp-block-group .header-recherche {
-  position: relative;
+  position: static;
   flex: 0 0 auto;
   min-width: 0;
   margin: 0 0 0 -0.75rem;
 }
-.site-header .header-recherche:not(.wp-block-search__searchfield-hidden),
-header.wp-block-group .header-recherche:not(.wp-block-search__searchfield-hidden) {
-  flex: 0 1 17.9rem;
-  min-width: 10.9rem;
+.site-header .header-recherche:not(.wp-block-search__searchfield-hidden) .wp-block-search__input,
+header.wp-block-group .header-recherche:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 2;
+  width: min(18rem, 100vw - 4rem);
+  height: 2.5rem;
+  margin-right: 0;
 }
-@media (max-width: 599px) {
-  .site-header .header-recherche:not(.wp-block-search__searchfield-hidden),
-  header.wp-block-group .header-recherche:not(.wp-block-search__searchfield-hidden) {
-    flex: 0 0 auto;
-    min-width: 0;
-  }
-  .site-header .header-recherche:not(.wp-block-search__searchfield-hidden) .wp-block-search__input,
-  header.wp-block-group .header-recherche:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    right: 0;
-    z-index: 2;
-    width: min(18rem, 100vw - 3rem);
-    margin-right: 0;
-    box-shadow: 0 8px 20px rgba(4, 35, 78, 0.12);
-  }
+.site-header,
+header.wp-block-group {
+  transition: padding-bottom 0.15s ease;
 }
-.site-header .header-inner:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) .header-nav .wp-block-navigation__container,
-header.wp-block-group .header-inner:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) .header-nav .wp-block-navigation__container {
-  gap: 0.8rem;
+.site-header:has(.header-recherche:not(.wp-block-search__searchfield-hidden)),
+header.wp-block-group:has(.header-recherche:not(.wp-block-search__searchfield-hidden)) {
+  padding-bottom: calc(0.5rem + 2.5rem) !important;
 }
 .site-header .header-recherche .wp-block-search__inside-wrapper,
 header.wp-block-group .header-recherche .wp-block-search__inside-wrapper {
