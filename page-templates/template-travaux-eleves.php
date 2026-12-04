@@ -90,7 +90,6 @@ if ( ! in_array( $les_renardiere_choix, wp_list_pluck( $les_renardiere_sections,
 					<?php foreach ( $les_renardiere_sections as $les_renardiere_section ) : ?>
 						<a class="matiere-filtre" href="<?php echo esc_url( add_query_arg( 'matiere', $les_renardiere_section['slug'], get_permalink() ) ); ?>" data-matiere="<?php echo esc_attr( $les_renardiere_section['slug'] ); ?>"<?php echo $les_renardiere_choix === $les_renardiere_section['slug'] ? ' aria-current="true"' : ''; ?>>
 							<?php echo esc_html( $les_renardiere_section['nom'] ); ?>
-							<span class="matiere-filtre__nombre"><?php echo esc_html( number_format_i18n( $les_renardiere_section['total'] ) ); ?></span>
 						</a>
 					<?php endforeach; ?>
 				</div>
@@ -100,12 +99,7 @@ if ( ! in_array( $les_renardiere_choix, wp_list_pluck( $les_renardiere_sections,
 				<section class="section-matiere" id="matiere-<?php echo esc_attr( $les_renardiere_section['slug'] ); ?>" data-matiere="<?php echo esc_attr( $les_renardiere_section['slug'] ); ?>" aria-labelledby="titre-<?php echo esc_attr( $les_renardiere_section['slug'] ); ?>"<?php echo ( $les_renardiere_choix && $les_renardiere_choix !== $les_renardiere_section['slug'] ) ? ' hidden' : ''; ?>>
 					<div class="section-matiere__entete">
 						<h2 id="titre-<?php echo esc_attr( $les_renardiere_section['slug'] ); ?>"><?php echo esc_html( $les_renardiere_section['nom'] ); ?></h2>
-						<span class="section-matiere__nombre">
-							<?php
-							/* translators: %s: nombre d'articles. */
-							echo esc_html( sprintf( _n( '%s article', '%s articles', $les_renardiere_section['total'], 'les-renardiere' ), number_format_i18n( $les_renardiere_section['total'] ) ) );
-							?>
-						</span>
+						
 						<?php if ( $les_renardiere_section['total'] > count( $les_renardiere_section['articles'] ) ) : ?>
 							<a class="section-matiere__tout" href="<?php echo esc_url( $les_renardiere_section['lien'] ); ?>">
 								<?php esc_html_e( 'Voir tout', 'les-renardiere' ); ?>

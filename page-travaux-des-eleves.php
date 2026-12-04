@@ -72,7 +72,6 @@ $les_renardiere_contact = les_renardiere_page_url( 'contact' );
 						?>
 						<button type="button" role="tab" class="matiere-filtre" id="onglet-<?php echo esc_attr( $les_renardiere_cle ); ?>" aria-controls="travaux-<?php echo esc_attr( $les_renardiere_cle ); ?>" aria-selected="<?php echo $les_renardiere_premier ? 'true' : 'false'; ?>" tabindex="<?php echo $les_renardiere_premier ? '0' : '-1'; ?>">
 							<?php echo esc_html( $les_renardiere_groupe['nom'] ); ?>
-							<span class="matiere-filtre__nombre"><?php echo esc_html( number_format_i18n( $les_renardiere_groupe['total'] ) ); ?></span>
 						</button>
 						<?php
 						$les_renardiere_premier = false;

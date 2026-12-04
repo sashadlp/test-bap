@@ -26,9 +26,10 @@
 
 .btn-contact-hero,
 .wp-block-button.is-style-secondary .wp-block-button__link {
-  background-color: var(--bg-cream) !important;
-  color: var(--navy-primary) !important;
-  border: 2px solid var(--navy-primary) !important;
+  
+  background-color: var(--navy-primary) !important;
+  color: var(--bg-cream) !important;
+  border: 1px solid var(--navy-primary) !important;
   border-radius: 0px;
   padding: 0.65rem 1.25rem;
   font-weight: 600;

@@ -74,15 +74,19 @@
     }
 
     .btn-contact-hero {
-      background-color: transparent !important;
-      border-color: var(--navy-primary) !important;
-      color: var(--navy-primary) !important;
+      background-color: var(--navy-primary) !important;
+      color: var(--bg-cream) !important;
     }
 
-    .btn-rentree:hover,
+    .btn-rentree:hover {
+      background-color: var(--navy-primary) !important;
+      color: var(--bg-cream) !important;
+      text-decoration: none;
+    }
     .btn-contact-hero:hover {
       background-color: var(--bg-cream) !important;
       color: var(--navy-primary) !important;
+      border-color: var(--navy-primary) !important;
       text-decoration: none;
     }
   }
