@@ -29,7 +29,7 @@
 body,
 .editor-styles-wrapper,
 .wp-site-blocks {
-  background: var(--bleu-alice) !important;
+  background: var(--bg-cream) !important;
   color: var(--text-dark) !important;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;

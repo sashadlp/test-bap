@@ -15,45 +15,69 @@
 
 get_header();
 
-// Étapes de la visite : clé (nom de la photo) => contenu. « liens » = [ libellé, slug de page ].
 $les_renardiere_etapes = array(
-	'accueil'  => array(
-		'titre' => 'L’accueil et la vie scolaire',
-		'texte' => 'En arrivant, élèves et familles sont accueillis par la vie scolaire. La CPE et les assistants d’éducation suivent les absences, accompagnent les élèves au quotidien et sont le premier contact des familles.',
-		'liens' => array( array( 'Infos pratiques', 'le-college/infos-pratiques' ), array( 'Contacter la vie scolaire', 'contact' ) ),
+	'accueil'      => array(
+		'titre' => 'L’accueil',
+		'texte' => 'En arrivant au collège, élèves et familles sont accueillis dès l’entrée de l’établissement pour être orientés et renseignés.',
+		'liens' => array( array( 'Infos pratiques', 'le-college/infos-pratiques' ) ),
 	),
-	'classes'  => array(
+	'hall'      => array(
+		'titre' => 'Le hall d’entrée',
+		'texte' => 'Un espace lumineux et convivial au cœur du collège où les élèves se retrouvent dès le matin et entre les cours, et où sont affichées les actualités de l’établissement.',
+		'liens' => array( array( 'Infos pratiques', 'le-college/infos-pratiques' ) ),
+	),
+	'vie-scolaire' => array(
+		'titre' => 'La vie scolaire',
+		'texte' => 'La CPE et les assistants d’éducation suivent les absences, accompagnent les élèves au quotidien et sont le premier contact des familles.',
+		'liens' => array( array( 'Contacter la vie scolaire', 'contact' ) ),
+	),
+	'Cantine'  => array(
+		'titre' => 'La cantine',
+		'texte' => 'Menus équilibrés, bio et locaux, avec un service de self et un espace de restauration pour les élèves et le personnel.',
+		'liens' => array( array( 'Les éco-délégués', 'les-eco-delegues' ) ),
+	),
+	'classes'      => array(
 		'titre' => 'Les salles de classe',
 		'texte' => 'Environ 440 élèves répartis en 16 classes, de la 6e à la 3e : un collège à taille humaine, où chaque élève peut trouver sa place et être accompagné.',
 		'liens' => array( array( 'Le mot de la principale', 'le-mot-du-principal' ) ),
 	),
-	'cdi'      => array(
+	'cdi'          => array(
 		'titre' => 'Le CDI',
 		'texte' => 'Le centre de documentation et d’information est ouvert aux élèves pour lire, faire des recherches, emprunter des livres et des magazines, et apprendre à s’informer.',
 		'liens' => array(),
 	),
-	'musique'  => array(
+	'musique'      => array(
 		'titre' => 'La musique',
 		'texte' => 'La CHAM et la chorale y répètent, en partenariat avec le conservatoire de Courbevoie. Depuis 2026, le collège accueille même un piano à queue.',
 		'liens' => array( array( 'La CHAM', 'cham' ) ),
 	),
-	'sciences' => array(
-		'titre' => 'Sciences et technologie',
-		'texte' => 'SVT, physique-chimie et technologie : on y expérimente et on y construit. Le club robotique y programme des robots qui se déplacent seuls sur une piste.',
+	'sciences'     => array(
+		'titre' => 'Les sciences',
+		'texte' => 'En SVT et en physique-chimie, les élèves manipulent, observent et expérimentent en laboratoire pour comprendre le monde vivant et la matière.',
+		'liens' => array(),
+	),
+	'technologie'  => array(
+		'titre' => 'La technologie',
+		'texte' => 'En salle de technologie, on conçoit et on construit : le club robotique y programme notamment des robots qui se déplacent seuls sur une piste.',
 		'liens' => array( array( 'Atelier robotique', 'atelier-robotique' ) ),
 	),
-	'sport'    => array(
+	'sport'        => array(
 		'titre' => 'Le sport',
 		'texte' => 'Cours d’EPS et association sportive : sports collectifs, step, et des sorties comme le hockey sur gazon ou un séjour surf en 5e.',
 		'liens' => array(),
 	),
-	'jardin'   => array(
-		'titre' => 'Le jardin et l’éco-collège',
-		'texte' => 'Un atelier jardinage, du compostage et les projets des éco-délégués, récompensés par trois médailles du développement durable des Hauts-de-Seine.',
-		'liens' => array( array( 'Les éco-délégués', 'les-eco-delegues' ), array( 'Classe ULIS', 'classe-ulis' ) ),
+	'jardin'       => array(
+		'titre' => 'Le jardin',
+		'texte' => 'Un espace vert au cœur du collège où les élèves participent à un atelier jardinage et entretiennent les plantations au fil des saisons.',
+		'liens' => array( array( 'Classe ULIS', 'classe-ulis' ) ),
+	),
+	
+	'cour-eleves'      => array(
+		'titre' => 'Cour des élèves',
+		'texte' => 'Cours et récréations : un espace de détente et de convivialité, où les élèves se retrouvent entre les cours pour se reposer, discuter et jouer.',
+		'liens' => array( ),
 	),
 );
-
 $les_renardiere_chiffres = array(
 	array( '≈ 440', 'élèves' ),
 	array( '16', 'classes, de la 6e à la 3e' ),

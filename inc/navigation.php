@@ -54,7 +54,6 @@ function les_renardiere_menu_principal() {
 		),
 		array( 'Matières enseignées', 'actualite-matiere' ),
 		array( 'Classe ULIS', 'classe-ulis' ),
-		array( 'Actualités', 'actualites' ), // Page des articles (Réglages → Lecture).
 		array( 'Contact', 'contact' ),
 	);
 }
