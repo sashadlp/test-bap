@@ -258,26 +258,7 @@ $les_renardiere_total   = count( $les_renardiere_etapes );
 				</ul>
 			</section>
 
-			<section class="visite-acces" aria-labelledby="visite-acces-titre">
-				<div class="visite-acces__texte">
-					<h2 id="visite-acces-titre"><?php esc_html_e( 'Venir au collège', 'les-renardiere' ); ?></h2>
-					<address>15 Avenue d’Alsace – La Défense 3<br>92400 Courbevoie</address>
-					<ul class="visite-acces__transports">
-						<li><span class="visite-acces__ligne visite-acces__ligne--metro">M 1</span> <?php esc_html_e( 'Esplanade de la Défense', 'les-renardiere' ); ?></li>
-						<li><span class="visite-acces__ligne visite-acces__ligne--rer">RER A</span> <?php esc_html_e( 'Grande Arche', 'les-renardiere' ); ?></li>
-					</ul>
-					<p><a href="tel:+33147789955">01 47 78 99 55</a></p>
-				</div>
-				<div class="visite-acces__boutons">
-					<a class="bouton bouton--plein" href="https://www.google.com/maps/dir/?api=1&amp;destination=15+Avenue+d%27Alsace+92400+Courbevoie" target="_blank" rel="noopener">
-						<?php esc_html_e( 'Calculer mon itinéraire', 'les-renardiere' ); ?>
-						<span class="screen-reader-text"><?php esc_html_e( '(nouvel onglet)', 'les-renardiere' ); ?></span>
-					</a>
-					<?php if ( $les_renardiere_contact ) : ?>
-						<a class="bouton" href="<?php echo esc_url( $les_renardiere_contact ); ?>"><?php esc_html_e( 'Contacter le collège', 'les-renardiere' ); ?></a>
-					<?php endif; ?>
-				</div>
-			</section>
+			
 
 			<aside class="visite-cta">
 				<div>

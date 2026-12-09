@@ -5,7 +5,7 @@
   --text-dark: #010916;
   --text-muted: #393939;
   --border-card: #001F4A;
-  --orange: #FFAD4C;
+  --orange: #FF8E2C;
   --bleu-alice: #E7F0FB;
   --cafe-fonce: #291D12;
   --gris-survol: #E2E2E2;
@@ -29,7 +29,7 @@
 body,
 .editor-styles-wrapper,
 .wp-site-blocks {
-  background: var(--bg-cream) !important;
+  background: var(--bleu-alice) !important;
   color: var(--text-dark) !important;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   min-height: 100vh;

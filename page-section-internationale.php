@@ -20,13 +20,13 @@ $les_renardiere_sections = array(
 		'titre'  => 'Section internationale arabe',
 		'resume' => 'Une maîtrise solide de l’arabe littéraire et une ouverture sur la richesse des cultures du monde arabe, avec des effectifs réduits.',
 		'page'   => 'section-international-arabe',
-		'dessin' => 'si-banniere3.png',
+		'dessin' => 'banniere-si-1.png',
 	),
 	array(
 		'titre'  => 'Section internationale américaine',
 		'resume' => 'L’anglais à l’écrit comme à l’oral, de Shakespeare à Chimamanda Ngozi Adichie, avec des débats et des projets comme le Yearbook.',
 		'page'   => 'si-anglais',
-		'dessin' => 'si-banniere3.png',
+		'dessin' => 'banniere-si-1.png',
 	),
 );
 

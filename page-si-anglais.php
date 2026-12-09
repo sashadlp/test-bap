@@ -65,7 +65,7 @@ get_template_part(
 			'titre'  => 'Section internationale arabe',
 			'resume' => 'Une maîtrise solide de l’arabe littéraire et une ouverture sur la richesse des cultures du monde arabe, avec des effectifs réduits.',
 			'page'   => 'section-international-arabe',
-			'dessin' => 'si-banniere3.png',
+			'dessin' => 'banniere-si-1.png',
 		),
 	)
 );

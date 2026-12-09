@@ -64,7 +64,7 @@ get_template_part(
 			'titre'  => 'Section internationale américaine',
 			'resume' => 'L’anglais à l’écrit comme à l’oral, de Shakespeare à Chimamanda Ngozi Adichie, avec des débats et des projets comme le Yearbook.',
 			'page'   => 'si-anglais',
-			'dessin' => 'si-banniere3.png',
+			'dessin' => 'banniere-si-1.png',
 		),
 	)
 );
