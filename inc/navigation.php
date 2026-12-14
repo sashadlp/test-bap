@@ -45,7 +45,7 @@ function les_renardiere_menu_principal() {
 			),
 		),
 		array(
-			'Section internationale',
+			'Sections internationales',
 			null,
 			array(
 				array( 'Section internationale arabe', 'section-international-arabe' ),
