@@ -181,6 +181,78 @@ function les_renardiere_temps_lecture( $post = null ) {
 }
 
 /**
+ * Photos d'un article (single.php) : retirées du texte pour aller dans les bandeaux bleus du cadre.
+ * Première moitié en haut (sous la citation), seconde moitié en bas (avant la citation).
+ * Nombre impair : la photo du milieu reste à sa place dans le texte. Une seule photo : en haut.
+ *
+ * Photos reconnues : blocs Image, photos d'un bloc Galerie, paragraphes ne contenant que des images.
+ *
+ * @param string $content Contenu de l'article (après the_content).
+ * @return array { contenu, haut, bas } : texte sans les photos déplacées, et HTML des photos (<figure>).
+ */
+function les_renardiere_extraire_photos( $content ) {
+	$image = '(?:<a\b[^>]*>\s*<img\b[^>]*>\s*</a>|<img\b[^>]*>)';
+	$blocs = '#<figure\b[^>]*\bwp-block-gallery\b.*?</figure>\s*(?:<figcaption\b.*?</figcaption>\s*)?</figure>'
+		. '|<figure\b[^>]*\bwp-block-image\b[^>]*>(?:(?!</?figure\b).)*</figure>'
+		. '|<p\b[^>]*>(?:\s|&nbsp;|<br\s*/?>|' . $image . ')+</p>#is';
+
+	if ( ! preg_match_all( $blocs, $content, $trouves, PREG_OFFSET_CAPTURE ) ) {
+		return array( 'contenu' => $content, 'haut' => array(), 'bas' => array() );
+	}
+
+	// Chaque bloc trouvé => ses photos, une <figure> par photo (légende comprise).
+	$photos = array();
+	foreach ( $trouves[0] as $n => $bloc ) {
+		if ( preg_match( '#^<figure\b[^>]*\bwp-block-gallery\b#i', $bloc[0] ) ) {
+			preg_match_all( '#<figure\b[^>]*\bwp-block-image\b[^>]*>.*?</figure>#is', $bloc[0], $unites );
+			$unites = $unites[0];
+		} elseif ( 0 === stripos( $bloc[0], '<figure' ) ) {
+			$unites = array( $bloc[0] );
+		} else {
+			preg_match_all( '#' . $image . '#is', $bloc[0], $unites );
+			$unites = array_map(
+				function ( $img ) {
+					return '<figure>' . $img . '</figure>';
+				},
+				$unites[0]
+			);
+		}
+		foreach ( $unites as $unite ) {
+			$photos[] = array( 'bloc' => $n, 'html' => $unite );
+		}
+	}
+
+	$total  = count( $photos );
+	$moitie = intdiv( $total, 2 );
+	$haut   = array_slice( $photos, 0, $moitie );
+	$bas    = array_slice( $photos, $total - $moitie );
+	$reste  = $total % 2 ? array( $photos[ $moitie ] ) : array();
+
+	// Une seule photo : dans le bandeau du haut.
+	if ( 1 === $total ) {
+		$haut  = $photos;
+		$reste = array();
+	}
+
+	// Remplace chaque bloc par la photo qui reste dans le texte (ou rien), de la fin vers le début.
+	foreach ( array_reverse( $trouves[0], true ) as $n => $bloc ) {
+		$garde = '';
+		foreach ( $reste as $photo ) {
+			if ( $photo['bloc'] === $n ) {
+				$garde .= $photo['html'];
+			}
+		}
+		$content = substr_replace( $content, $garde, $bloc[1], strlen( $bloc[0] ) );
+	}
+
+	return array(
+		'contenu' => $content,
+		'haut'    => wp_list_pluck( $haut, 'html' ),
+		'bas'     => wp_list_pluck( $bas, 'html' ),
+	);
+}
+
+/**
  * Texte d'un article seul : retire les paragraphes vides (souvent laissés par un copier-coller)
  * et met en forme la signature finale (dernier paragraphe très court, ex. « A.S »).
  *

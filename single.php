@@ -62,21 +62,30 @@ $les_renardiere_travaux = les_renardiere_page_url( 'travaux-des-eleves' );
 					esc_html__( 'Article publié le %s', 'les-renardiere' ),
 					'<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date( 'j F Y' ) ) . '</time>'
 				);
+
+				// Photos de l'article : sorties du texte et placées dans les bandeaux bleus (haut et bas).
+				$les_renardiere_contenu = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) );
+				$les_renardiere_photos  = les_renardiere_extraire_photos( $les_renardiere_contenu );
 				?>
 				<div class="article-cadre">
-					<p class="article-bandeau">
-						<?php
-						if ( $les_renardiere_citation_haut ) {
-							echo esc_html( '“' . $les_renardiere_citation_haut . '”' );
-						} else {
-							echo esc_html( $les_renardiere_rubrique ? $les_renardiere_rubrique->name : __( 'Actualité du collège', 'les-renardiere' ) );
-						}
-						?>
-					</p>
+					<div class="article-bandeau">
+						<p class="article-bandeau__texte">
+							<?php
+							if ( $les_renardiere_citation_haut ) {
+								echo esc_html( '“' . $les_renardiere_citation_haut . '”' );
+							} else {
+								echo esc_html( $les_renardiere_rubrique ? $les_renardiere_rubrique->name : __( 'Actualité du collège', 'les-renardiere' ) );
+							}
+							?>
+						</p>
+						<?php if ( $les_renardiere_photos['haut'] ) : ?>
+							<div class="article-photos"><?php echo implode( '', $les_renardiere_photos['haut'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML de the_content. ?></div>
+						<?php endif; ?>
+					</div>
 
 					<div class="entry-content article-contenu">
 						<?php
-						the_content();
+						echo $les_renardiere_photos['contenu']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML de the_content.
 
 						wp_link_pages(
 							array(
@@ -87,11 +96,20 @@ $les_renardiere_travaux = les_renardiere_page_url( 'travaux-des-eleves' );
 						?>
 					</div><!-- .entry-content -->
 
-					<?php if ( $les_renardiere_citation_bas ) : ?>
-						<p class="article-bandeau"><?php echo esc_html( '“' . $les_renardiere_citation_bas . '”' ); ?></p>
-					<?php else : ?>
-						<p class="article-bandeau article-bandeau--date"><?php echo $les_renardiere_date; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé plus haut. ?></p>
-					<?php endif; ?>
+					<div class="article-bandeau<?php echo $les_renardiere_citation_bas ? '' : ' article-bandeau--date'; ?>">
+						<?php if ( $les_renardiere_photos['bas'] ) : ?>
+							<div class="article-photos"><?php echo implode( '', $les_renardiere_photos['bas'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML de the_content. ?></div>
+						<?php endif; ?>
+						<p class="article-bandeau__texte">
+							<?php
+							if ( $les_renardiere_citation_bas ) {
+								echo esc_html( '“' . $les_renardiere_citation_bas . '”' );
+							} else {
+								echo $les_renardiere_date; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé plus haut.
+							}
+							?>
+						</p>
+					</div>
 				</div>
 
 				<?php if ( $les_renardiere_citation_bas ) : ?>
