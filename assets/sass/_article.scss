@@ -64,10 +64,14 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
   }
 
   // Bandeaux bleu marine en haut et en bas du cadre (120 px de haut sur la maquette),
-  // phrase facultative en orange italique, centrée.
+  // phrase facultative en orange italique, centrée, et les photos de l'article
+  // (en haut : sous la phrase ; en bas : au-dessus).
   .article-bandeau {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 2.8vw, 2.6rem);
     margin: 0;
-    padding: clamp(1.4rem, 2.8vw, 2.6rem) 1.5rem;
+    padding: clamp(1.4rem, 2.8vw, 2.6rem) clamp(1rem, 2.5vw, 1.75rem);
     background: var(--navy-primary);
     color: var(--orange);
     font-size: clamp(1.2rem, 2.2vw, 1.6rem);
@@ -78,14 +82,73 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
 
     // Date de publication (bandeau du bas sans phrase) : plus discrète.
     &--date {
-      color: var(--bg-cream);
+      color: var(--orange);
       font-size: clamp(1rem, 1.4vw, 1.15rem);
       font-style: normal;
       letter-spacing: 0.03em;
+    }
+  }
 
-      time {
-        color: var(--orange);
-      }
+  .article-bandeau__texte {
+    margin: 0;
+  }
+
+  // Tout texte dans le bleu en orange : sinon la règle « p, li, span » de _base.scss le remet en noir.
+  .article-bandeau :is(p, li, span, a, time, figcaption, strong, em) {
+    color: var(--orange);
+  }
+
+  // Photos de l'article (les_renardiere_extraire_photos()) : côte à côte, légende écrite
+  // à la verticale sur le côté extérieur de chaque photo, comme la maquette.
+  .article-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    font-style: normal;
+    text-align: left;
+
+    figure {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    figure > a {
+      display: block;
+      flex: 1;
+      min-width: 0;
+    }
+
+    img {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    figcaption {
+      flex: none;
+      margin: 0;
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      writing-mode: vertical-rl;
+    }
+
+    // Photo de gauche : légende à gauche, lue de bas en haut.
+    figure:nth-child(odd) figcaption {
+      order: -1;
+      transform: rotate(180deg);
+    }
+
+    // Une seule photo : centrée, pas plus large qu'une colonne de texte.
+    &:has(> figure:only-child) {
+      grid-template-columns: minmax(0, 46rem);
+      justify-content: center;
     }
   }
 
@@ -121,11 +184,15 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
 
     p {
       margin: 0 0 1.1em;
+      text-align: justify;
+      hyphens: auto;
     }
 
     // Lettrine : première lettre en grand, en Ledger bleu marine, sur trois lignes.
+    // Lettrine aussi au début de la partie qui suit une image (maquette).
     > p:first-child::first-letter,
-    > div:first-child > p:first-child::first-letter {
+    > div:first-child > p:first-child::first-letter,
+    > :is(figure, p:has(> img)) + p::first-letter {
       float: left;
       margin: 0.12em 0.12em 0 0;
       color: var(--navy-primary);
@@ -193,6 +260,10 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
       padding: 1.5rem;
       border: 0;
       background: var(--navy-primary);
+
+      :is(p, li, span, a, strong, em, cite) {
+        color: var(--orange);
+      }
 
       p {
         margin: 0;
