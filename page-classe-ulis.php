@@ -19,8 +19,8 @@ $les_renardiere_ulis_etapes = array(
 		'liens' => array(),
 	),
 	'pictogramme'  => array(
-		'titre' => 'Nos aide a la communication',
-		'texte' => 'Pour faciliter la communication et l’apprentissage, nous utilisons des pictogrammes et des supports visuels adaptés aux besoins de chaque élève ainsi que des pictogrammes pour leur expliquer les regles en classe.',
+		'titre' => 'Nos aides à la communication',
+		'texte' => 'Pour faciliter la communication et l’apprentissage, nous utilisons des pictogrammes et des supports visuels adaptés aux besoins de chaque élève, notamment pour leur expliquer les règles en classe.',
 		'liens' => array(),
 	),
 	

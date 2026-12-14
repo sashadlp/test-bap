@@ -36,16 +36,16 @@ function les_renardiere_menu_principal() {
 			null,
 			array(
 				array( 'Les travaux des élèves', 'le-college/travaux-des-eleves' ),
-				array( 'Atelier Journalisme', 'atelier-journalisme' ),
-				array( 'Atelier Robotique', 'atelier-robotique' ),
-				array( 'Web Radio', 'web-radio' ),
+				array( 'Atelier journalisme', 'atelier-journalisme' ),
+				array( 'Atelier robotique', 'atelier-robotique' ),
+				array( 'Web radio', 'web-radio' ),
 				array( 'Les éco-délégués', 'les-eco-delegues' ),
 				array( 'Conseil de la vie collégienne', 'conseil-de-la-vie-collegiene' ),
 				array( 'CHAM', 'cham' ),
 			),
 		),
 		array(
-			'Section internationale',
+			'Sections internationales',
 			null,
 			array(
 				array( 'Section internationale arabe', 'section-international-arabe' ),
