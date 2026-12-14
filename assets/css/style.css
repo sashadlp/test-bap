@@ -1168,6 +1168,7 @@ footer.wp-block-group .footer-bottom,
 }
 .page-contact .contact-parents {
   margin-bottom: 3rem;
+  text-align: center;
 }
 .page-contact .contact-parents__intro {
   margin: 0 0 1.5rem;
@@ -1176,7 +1177,7 @@ footer.wp-block-group .footer-bottom,
 }
 .page-contact .contact-grille {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
 }
@@ -1243,6 +1244,14 @@ footer.wp-block-group .footer-bottom,
 .page-contact .contact-etat--envoye {
   border-color: #8DBF98;
   background: #E3F1E6;
+}
+.page-contact .contact-faq {
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+}
+.page-contact .contact-faq h3 {
+  text-align: center;
 }
 .page-contact .contact-faq__item {
   margin-bottom: 0.6rem;

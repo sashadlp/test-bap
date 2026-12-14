@@ -35,6 +35,8 @@ $contact-alerte-bord: #E0A27F;
 
   .contact-parents {
     margin-bottom: 3rem;
+    text-align: center;
+    
   }
 
   .contact-parents__intro {
@@ -46,7 +48,7 @@ $contact-alerte-bord: #E0A27F;
   // Formulaire à gauche, questions fréquentes à droite.
   .contact-grille {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     align-items: start;
   }
@@ -127,12 +129,22 @@ $contact-alerte-bord: #E0A27F;
     background: $contact-succes;
   }
 
+  .contact-faq {
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+
+    h3 {
+      text-align: center; // <-- centre aussi le titre « Questions fréquentes »
+    }
+  }
   // Questions fréquentes (accordéon <details>).
   .contact-faq__item {
     margin-bottom: 0.6rem;
     border: 1px solid var(--border-card);
     border-radius: 6px;
     background: var(--bg-cream);
+    
 
     summary {
       display: flex;

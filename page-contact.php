@@ -85,55 +85,7 @@ $les_renardiere_messages  = array(
 
 				<div class="contact-grille">
 
-					<section id="formulaire-contact" class="contact-carte" aria-labelledby="formulaire-titre">
-						<h3 id="formulaire-titre"><?php esc_html_e( 'Contacter la vie scolaire', 'les-renardiere' ); ?></h3>
-
-						<?php if ( isset( $les_renardiere_messages[ $les_renardiere_etat ] ) ) : ?>
-							<p class="contact-etat contact-etat--<?php echo esc_attr( $les_renardiere_etat ); ?>" role="<?php echo 'envoye' === $les_renardiere_etat ? 'status' : 'alert'; ?>">
-								<?php echo esc_html( $les_renardiere_messages[ $les_renardiere_etat ] ); ?>
-							</p>
-						<?php endif; ?>
-
-						<form class="contact-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
-							<input type="hidden" name="action" value="les_renardiere_contact">
-							<?php wp_nonce_field( 'les_renardiere_contact', 'les_renardiere_contact_nonce' ); ?>
-
-							<p class="contact-form__champ">
-								<label for="contact-nom"><?php esc_html_e( 'Nom et prénom', 'les-renardiere' ); ?></label>
-								<input type="text" id="contact-nom" name="nom" autocomplete="name" required>
-							</p>
-
-							<p class="contact-form__champ">
-								<label for="contact-email"><?php esc_html_e( 'E-mail', 'les-renardiere' ); ?></label>
-								<input type="email" id="contact-email" name="email" autocomplete="email" required>
-							</p>
-
-							<p class="contact-form__champ">
-								<label for="contact-objet"><?php esc_html_e( 'Objet', 'les-renardiere' ); ?></label>
-								<select id="contact-objet" name="objet" required>
-									<option value=""><?php esc_html_e( 'Choisir un objet', 'les-renardiere' ); ?></option>
-									<?php foreach ( $les_renardiere_objets as $les_renardiere_cle => $les_renardiere_libelle ) : ?>
-										<option value="<?php echo esc_attr( $les_renardiere_cle ); ?>"<?php selected( $les_renardiere_objet_get, $les_renardiere_cle ); ?>><?php echo esc_html( $les_renardiere_libelle ); ?></option>
-									<?php endforeach; ?>
-								</select>
-							</p>
-
-							<p class="contact-form__champ">
-								<label for="contact-message"><?php esc_html_e( 'Votre message', 'les-renardiere' ); ?></label>
-								<textarea id="contact-message" name="message" rows="6" required></textarea>
-							</p>
-
-							<?php // Champ piège pour les robots, caché aux visiteurs. ?>
-							<p class="contact-form__piege" aria-hidden="true">
-								<label for="contact-site"><?php esc_html_e( 'Ne pas remplir ce champ', 'les-renardiere' ); ?></label>
-								<input type="text" id="contact-site" name="site_web" tabindex="-1" autocomplete="off">
-							</p>
-
-							<p class="contact-form__note"><?php esc_html_e( 'Vos informations servent uniquement à vous répondre.', 'les-renardiere' ); ?></p>
-
-							<button type="submit" class="bouton bouton--plein"><?php esc_html_e( 'Envoyer le message', 'les-renardiere' ); ?></button>
-						</form>
-					</section>
+					
 
 					<section class="contact-faq" aria-labelledby="faq-titre">
 						<h3 id="faq-titre"><?php esc_html_e( 'Questions fréquentes', 'les-renardiere' ); ?></h3>
@@ -170,7 +122,7 @@ $les_renardiere_messages  = array(
 							<div class="contact-service__boutons">
 								<a class="bouton bouton--plein" href="tel:<?php echo esc_attr( $les_renardiere_service['tel_lien'] ); ?>"><?php esc_html_e( 'Appeler', 'les-renardiere' ); ?></a>
 								<?php if ( $les_renardiere_service['ecrire'] ) : ?>
-									<a class="bouton" href="#formulaire-contact"><?php esc_html_e( 'Écrire un message', 'les-renardiere' ); ?></a>
+									<a class="bouton" href="mailto:0922020w@ac-versailles.fr"><?php esc_html_e( 'Nous contacter par mail', 'les-renardiere' ); ?></a>
 								<?php endif; ?>
 							</div>
 						</div>

@@ -13,7 +13,7 @@
 
 if ( ! defined( 'LES_RENARDIERE_CONTACT_EMAIL' ) ) {
 	// Mettre ici l'adresse de la vie scolaire, ex. 'vie-scolaire@exemple.fr'. Vide = e-mail d'administration.
-	define( 'LES_RENARDIERE_CONTACT_EMAIL', '' );
+	define( 'LES_RENARDIERE_CONTACT_EMAIL', 'sashapassasyoussi@gmail.com' );
 }
 
 /**
