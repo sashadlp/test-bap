@@ -73,8 +73,8 @@ $les_renardiere_etapes = array(
 	),
 	
 	'cour-eleves'      => array(
-		'titre' => 'Cour des élèves',
-		'texte' => 'Cours et récréations : un espace de détente et de convivialité, où les élèves se retrouvent entre les cours pour se reposer, discuter et jouer.',
+		'titre' => 'La cour de récréation',
+		'texte' => 'Un espace de détente et de convivialité, où les élèves se retrouvent entre les cours pour se reposer, discuter et jouer.',
 		'liens' => array( ),
 	),
 );

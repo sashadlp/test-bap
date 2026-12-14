@@ -39,7 +39,7 @@ $les_renardiere_services = array(
 // Questions fréquentes (question => réponse, HTML simple autorisé).
 $les_renardiere_faq = array(
 	__( 'Que faire en cas d’absence de mon enfant ?', 'les-renardiere' ) => sprintf(
-		/* translators: 1: numéro de téléphone, 2: lien vers le formulaire. */
+		/* translators: 1: numéro de téléphone, 2: lien e-mail. */
 		__( 'Prévenez la vie scolaire le jour même, avant 9h, par téléphone au %1$s ou %2$s. Au retour de votre enfant, justifiez l’absence par écrit dans le carnet de correspondance.', 'les-renardiere' ),
 		'<a href="tel:+33147789955">01 47 78 99 55</a>',
 		'<a href="mailto:0922020w@ac-versailles.fr">' . esc_html__( 'par e-mail', 'les-renardiere' ) . '</a>'
@@ -131,23 +131,6 @@ $les_renardiere_messages  = array(
 			</section>
 
 		<?php endwhile; ?>
-
-		<script>
-		( function () {
-			// Liens « avec le formulaire » / « Écrire un message » : préremplit l'objet et place le curseur.
-			var objet = document.getElementById( 'contact-objet' );
-			document.querySelectorAll( '.page-contact a[href$="#formulaire-contact"]' ).forEach( function ( lien ) {
-				lien.addEventListener( 'click', function ( e ) {
-					e.preventDefault();
-					if ( lien.dataset.objet ) {
-						objet.value = lien.dataset.objet;
-					}
-					document.getElementById( 'formulaire-contact' ).scrollIntoView( { behavior: 'smooth' } );
-					( objet.value ? document.getElementById( 'contact-nom' ) : objet ).focus( { preventScroll: true } );
-				} );
-			} );
-		}() );
-		</script>
 
 	</main><!-- #primary -->
 
