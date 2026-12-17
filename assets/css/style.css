@@ -3503,16 +3503,20 @@ footer.wp-block-group .footer-bottom,
   color: var(--orange);
 }
 .article-page .article-photos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: clamp(0.75rem, 2vw, 1.5rem);
   font-style: normal;
   text-align: left;
 }
 .article-page .article-photos figure {
   display: flex;
+  flex: 1 1 min(100%, 14rem);
   gap: 0.5rem;
   margin: 0;
+  max-width: var(--photo-max, 100%);
 }
 .article-page .article-photos figure > a {
   display: block;
@@ -3541,9 +3545,8 @@ footer.wp-block-group .footer-bottom,
   order: -1;
   transform: rotate(180deg);
 }
-.article-page .article-photos:has(> figure:only-child) {
-  grid-template-columns: minmax(0, 46rem);
-  justify-content: center;
+.article-page .article-photos figure:only-child {
+  max-width: min(var(--photo-max, 46rem), 46rem);
 }
 .article-page .article-contenu {
   padding: clamp(1.75rem, 3.3vw, 3rem) max(clamp(1.25rem, 8vw, 7.1875rem), (100% - 46rem) / 2);
