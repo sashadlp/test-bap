@@ -247,9 +247,83 @@ function les_renardiere_extraire_photos( $content ) {
 
 	return array(
 		'contenu' => $content,
-		'haut'    => wp_list_pluck( $haut, 'html' ),
-		'bas'     => wp_list_pluck( $bas, 'html' ),
+		'haut'    => array_map( 'les_renardiere_photo_nette', wp_list_pluck( $haut, 'html' ) ),
+		'bas'     => array_map( 'les_renardiere_photo_nette', wp_list_pluck( $bas, 'html' ) ),
 	);
+}
+
+/**
+ * Photo d'un bandeau d'article : remplace l'image insérée dans le texte (souvent en taille « moyenne »,
+ * 300 px) par l'image de la médiathèque en grand. Sans ça, le navigateur charge le petit fichier
+ * et l'agrandit dans le bandeau : la photo est floue.
+ *
+ * @param string $html <figure> contenant une image.
+ * @return string
+ */
+function les_renardiere_photo_nette( $html ) {
+	if ( ! preg_match( '#<img\b[^>]*>#i', $html, $img ) ) {
+		return $html;
+	}
+	$balise = $img[0];
+
+	// Identifiant de l'image : classe « wp-image-123 », sinon retrouvé à partir de l'adresse du fichier
+	// (en retirant le suffixe de taille, ex. photo-300x225.jpg => photo.jpg).
+	$id = preg_match( '#\bwp-image-(\d+)\b#', $balise, $m ) ? (int) $m[1] : 0;
+	if ( ! $id && preg_match( '#\bsrc=["\']([^"\']+)["\']#i', $balise, $src ) ) {
+		$original = preg_replace( '#-\d+x\d+(\.[a-z0-9]+)$#i', '$1', $src[1] );
+		$id       = attachment_url_to_postid( $original );
+		if ( ! $id ) {
+			$id = attachment_url_to_postid( preg_replace( '#(\.[a-z0-9]+)$#i', '-scaled$1', $original ) );
+		}
+	}
+	if ( ! $id || ! wp_attachment_is_image( $id ) ) {
+		// Image inconnue de la médiathèque : on la garde, sans l'agrandir au-delà de sa largeur.
+		$largeur = preg_match( '#\bwidth=["\']?(\d+)#i', $balise, $w ) ? (int) $w[1] : 0;
+		return les_renardiere_photo_largeur_max( $html, $largeur );
+	}
+
+	// Largeur réelle du fichier d'origine : la photo ne sera jamais affichée plus grande (sinon floue).
+	$meta    = wp_get_attachment_metadata( $id );
+	$largeur = isset( $meta['width'] ) ? (int) $meta['width'] : 0;
+	$html    = les_renardiere_photo_largeur_max( $html, $largeur );
+
+	$alt   = preg_match( '#\balt=["\']([^"\']*)["\']#i', $balise, $a ) ? html_entity_decode( $a[1], ENT_QUOTES, 'UTF-8' ) : '';
+	$nette = wp_get_attachment_image(
+		$id,
+		'large',
+		false,
+		array(
+			'alt'     => $alt,
+			'loading' => 'lazy',
+			// Largeur réelle dans le bandeau : toute la largeur sur téléphone, environ 700 px au-delà.
+			'sizes'   => '(max-width: 700px) 100vw, 700px',
+		)
+	);
+
+	return $nette ? str_replace( $balise, $nette, $html ) : $html;
+}
+
+/**
+ * Ajoute à la <figure> sa largeur maximale (variable CSS --photo-max, lue dans _article.scss).
+ *
+ * @param string $html    <figure> d'une photo.
+ * @param int    $largeur Largeur réelle de l'image en pixels (0 : inconnue, rien n'est ajouté).
+ * @return string
+ */
+function les_renardiere_photo_largeur_max( $html, $largeur ) {
+	if ( $largeur <= 0 ) {
+		return $html;
+	}
+	// Petite photo (moins de 500 px) : agrandie légèrement, 1,4 fois au plus et jamais au-delà
+	// de 500 px, pour qu'elle reste nette. Les autres gardent leur taille d'origine.
+	if ( $largeur < 500 ) {
+		$largeur = min( (int) round( $largeur * 1.4 ), 500 );
+	}
+	$style = '--photo-max:' . $largeur . 'px;';
+	if ( preg_match( '#^<figure\b[^>]*\bstyle=["\']#i', $html ) ) {
+		return preg_replace( '#^(<figure\b[^>]*\bstyle=["\'])#i', '$1' . $style, $html, 1 );
+	}
+	return preg_replace( '#^<figure\b#i', '<figure style="' . $style . '"', $html, 1 );
 }
 
 /**
