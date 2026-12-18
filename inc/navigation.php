@@ -41,9 +41,10 @@ function les_renardiere_menu_principal() {
 				array( 'Web radio', 'web-radio' ),
 				array( 'Les éco-délégués', 'les-eco-delegues' ),
 				array( 'Conseil de la vie collégienne', 'conseil-de-la-vie-collegiene' ),
-				array( 'CHAM', 'cham' ),
+				
 			),
 		),
+		array('CHAM', 'cham'),
 		array(
 			'Sections internationales',
 			null,
