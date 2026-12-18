@@ -100,17 +100,24 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
 
   // Photos de l'article (les_renardiere_extraire_photos()) : côte à côte, légende écrite
   // à la verticale sur le côté extérieur de chaque photo, comme la maquette.
+  // Chaque photo garde sa taille d'origine (--photo-max, posé en PHP, un peu plus pour les très
+  // petites) : jamais agrandie davantage, sinon floue. Trop grandes pour la ligne, elles se
+  // partagent la place ; plus assez de place (moins de 14rem chacune), elles passent à la ligne.
   .article-photos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
     gap: clamp(0.75rem, 2vw, 1.5rem);
     font-style: normal;
     text-align: left;
 
     figure {
       display: flex;
+      flex: 1 1 min(100%, 14rem);
       gap: 0.5rem;
       margin: 0;
+      max-width: var(--photo-max, 100%);
     }
 
     figure > a {
@@ -146,9 +153,8 @@ $texte-largeur: 46rem; // Colonne de texte : lignes courtes, comme sur la maquet
     }
 
     // Une seule photo : centrée, pas plus large qu'une colonne de texte.
-    &:has(> figure:only-child) {
-      grid-template-columns: minmax(0, 46rem);
-      justify-content: center;
+    figure:only-child {
+      max-width: min(var(--photo-max, 46rem), 46rem);
     }
   }
 
